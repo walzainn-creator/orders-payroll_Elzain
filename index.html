@@ -561,6 +561,7 @@ body.posmode main{max-width:1500px}
 .lv-row{cursor:pointer}.lv-act{display:flex;gap:4px;margin-top:4px}
 .pos-q{background:var(--pri)!important;color:#fff!important}.pos-q .ic{color:#fff!important}
 .pos-q span{color:#fff!important}
+.lk-forgot{background:none;border:0;color:#fff;opacity:.8;text-decoration:underline;margin:14px auto 0;display:block;font-size:14px;cursor:pointer;padding:8px}
 </style>
 </head>
 <body>
@@ -2055,12 +2056,13 @@ async function wipeAll() {
 /* ---------- القفل ---------- */
 function showLock() {
   const L = $('#lock'); let v = '';
-  L.innerHTML = `<div class="lock-box"><div class="logo">${ic('lock')}</div><h2>${esc(SET.company)}</h2><p>أدخل الرمز السري</p><div class="dots" id="lkD"></div><div class="pad-k">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 'x', 0, 'ok'].map(k => `<button data-k="${k}">${k === 'x' ? '⌫' : k === 'ok' ? '✓' : k}</button>`).join('')}</div>${CREDIT}</div>`;
+  L.innerHTML = `<div class="lock-box"><div class="logo">${ic('lock')}</div><h2>${esc(SET.company)}</h2><p>أدخل الرمز السري</p><div class="dots" id="lkD"></div><div class="pad-k">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 'x', 0, 'ok'].map(k => `<button data-k="${k}">${k === 'x' ? '⌫' : k === 'ok' ? '✓' : k}</button>`).join('')}</div><button class="lk-forgot" id="lkF">نسيت الرمز؟</button>${CREDIT}</div>`;
+  $('#lkF').onclick = async e => { e.stopPropagation(); if (!await ask('إلغاء قفل التطبيق والدخول؟<br>لن تُحذف أي بيانات، ويمكنك تفعيل القفل من جديد من الإعدادات.', { ok: 'إلغاء القفل' })) return; try { await commit([{ s: 'meta', put: { ...SET, pin: '' } }, logOp('إلغاء', 'قفل التطبيق', 'نسيت الرمز')]); } catch (x) { return toast(x.message, 'err'); } L.classList.remove('open'); L.innerHTML = ''; document.removeEventListener('keydown', kd); toast('تم إلغاء القفل'); };
   L.classList.add('open');
   const dr = () => $('#lkD').innerHTML = '●'.repeat(v.length) || '&nbsp;';
   const tryIt = () => { if (hashPin(v) === SET.pin) { L.classList.remove('open'); L.innerHTML = ''; document.removeEventListener('keydown', kd); } else if (v.length >= 4) { L.querySelector('.lock-box').classList.add('shake'); setTimeout(() => L.querySelector('.lock-box')?.classList.remove('shake'), 400); v = ''; dr(); } };
   L.onclick = e => { const b = e.target.closest('[data-k]'); if (!b) return; const k = b.dataset.k; if (k === 'x') v = v.slice(0, -1); else if (k === 'ok') return tryIt(); else if (v.length < 12) v += k; dr(); if (hashPin(v) === SET.pin) tryIt(); };
-  const kd = e => { if (/^\d$/.test(e.key)) { v += e.key; dr(); if (hashPin(v) === SET.pin) tryIt(); } else if (e.key === 'Backspace') { v = v.slice(0, -1); dr(); } else if (e.key === 'Enter') tryIt(); };
+  var kd = e => { if (/^\d$/.test(e.key)) { v += e.key; dr(); if (hashPin(v) === SET.pin) tryIt(); } else if (e.key === 'Backspace') { v = v.slice(0, -1); dr(); } else if (e.key === 'Enter') tryIt(); };
   document.addEventListener('keydown', kd);
   dr();
 }
