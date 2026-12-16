@@ -562,6 +562,29 @@ body.posmode main{max-width:1500px}
 .pos-q{background:var(--pri)!important;color:#fff!important}.pos-q .ic{color:#fff!important}
 .pos-q span{color:#fff!important}
 .lk-forgot{background:none;border:0;color:#fff;opacity:.8;text-decoration:underline;margin:14px auto 0;display:block;font-size:14px;cursor:pointer;padding:8px}
+/* ===== الوثائق والتنبيهات ===== */
+.nbadge{position:absolute;top:4px;inset-inline-start:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--red);color:#fff;font-size:11px;font-style:normal;font-weight:800;display:grid;place-items:center;line-height:1}
+#bottom a{position:relative}
+#side nav a .nbadge{position:static;margin-inline-start:auto}
+.al-sum{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.al-sum .as{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.al-sum .as b{display:block;font-size:22px}.al-sum .as span{font-size:12px;color:var(--muted)}
+.al-sum .as.red b,.al-sum .as.red2 b{color:var(--red)}.al-sum .as.amber b{color:#d97706}
+.al-list{display:flex;flex-direction:column;gap:8px}
+.al-row{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink);border-inline-start:4px solid #16a34a;cursor:pointer}
+.al-row.lv-exp,.al-row.lv-urg{border-inline-start-color:var(--red)}.al-row.lv-warn{border-inline-start-color:#d97706}
+.al-ic{width:38px;height:38px;border-radius:11px;background:var(--pri-s);color:var(--pri);display:grid;place-items:center;flex:none}
+.al-img{width:38px;height:38px;border-radius:11px;object-fit:cover;flex:none}
+.al-main{flex:1;min-width:0}.al-main b{display:block;font-size:14px}.al-main small{color:var(--muted);font-size:12px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.al-end{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.al-act{display:flex;gap:4px}.al-act .icon-btn{width:32px;height:32px}
+.al-home .al-list{gap:6px}.al-home .al-row{box-shadow:none}
+.chk-row{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chk{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--soft);border-radius:20px;padding:6px 12px;font-size:13px;cursor:pointer}
+.chk input{accent-color:var(--pri)}
+.dleft{display:block;font-size:11px;color:var(--muted);margin-top:2px}
+.emp-docs tr{cursor:pointer}
+@media(max-width:420px){.al-sum .as b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -590,8 +613,8 @@ body.posmode main{max-width:1500px}
 /* مدير الطلبات والرواتب — تصميم Wail Elzain */
 (() => {
 const APP_KEY = 'ordpay';
-const DB_NAME = 'ordpay_db', DB_VER = 1, LEGACY_DB = 'ordpay_db';
-const STORES = ['items','categories','warehouses','customers','suppliers','docs','moves','vouchers','expenses','incomes','tasks','employees','attendance','payroll','orders','leaves','meta','log'];
+const DB_NAME = 'ordpay_db', DB_VER = 2, LEGACY_DB = 'ordpay_db';
+const STORES = ['items','categories','warehouses','customers','suppliers','docs','moves','vouchers','expenses','incomes','tasks','employees','attendance','payroll','orders','leaves','papers','meta','log'];
 let CFG = {}, CFG_FIXED = false;   // هذا التطبيق يحفظ البيانات على الجهاز فقط
 let CLOUD = !!(CFG.supabaseUrl && CFG.supabaseKey && /^https:\/\//.test(String(CFG.supabaseUrl).trim()));
 let MODE = CLOUD ? 'shop' : 'admin';   // admin | shop | denied
@@ -898,7 +921,7 @@ function printHTML(html, fmtName) {
   const p = $('#print'); p.className = 'pf-' + f + (th ? ' pf-th fs-' + (SET.thermalSize || 'l') : ''); p.innerHTML = html;
   $('#pageStyle').textContent = f === '80mm' ? '@page{size:80mm auto;margin:0}#print{width:72mm;padding:3mm 4mm;margin:0 auto}' : f === '58mm' ? '@page{size:58mm auto;margin:0}#print{width:48mm;padding:2mm 2mm;margin:0 auto}' : '@page{size:A4;margin:12mm}';
   document.body.classList.add('printing');
-  setTimeout(() => { try { window.print(); } catch (e) { toast('تعذرت الطباعة', 'err'); } setTimeout(() => document.body.classList.remove('printing'), 800); }, 80);
+  setTimeout(() => { try { window.print(); } catch (e) { toast('تعذرت الطباعة', 'err'); } }, 80);
 }
 const CREDIT = `<div class="credit"><div>تصميم <b dir="ltr">Wail Elzain</b></div><a href="mailto:WAIL_BUSINESS_LTD@proto.me" dir="ltr">${ic('mail')} WAIL_BUSINESS_LTD@proto.me</a></div>`;
 
@@ -1017,11 +1040,14 @@ const ENT = {
     fields: [
       { k: 'name', l: 'اسم الموظف', t: 'text', req: 1, full: 1 }, { k: 'job', l: 'الوظيفة / القسم', t: 'text' }, { k: 'phone', l: 'الهاتف', t: 'tel' },
       { k: 'email', l: 'البريد', t: 'email' }, { k: 'salary', l: 'الراتب الشهري', t: 'num' }, { k: 'hireDate', l: 'تاريخ التعيين', t: 'date' },
-      { k: 'status', l: 'الحالة', t: 'select', opts: [['active', 'على رأس العمل'], ['leave', 'إجازة'], ['left', 'منتهي الخدمة']] }, { k: 'driver', l: 'مندوب توصيل؟', t: 'select', opts: [['no', 'لا'], ['yes', 'نعم — يظهر في قائمة المناديب']] }, { k: 'notes', l: 'ملاحظات', t: 'area' },
+      { k: 'status', l: 'الحالة', t: 'select', opts: [['active', 'على رأس العمل'], ['leave', 'إجازة'], ['left', 'منتهي الخدمة']] }, { k: 'driver', l: 'مندوب توصيل؟', t: 'select', opts: [['no', 'لا'], ['yes', 'نعم — يظهر في قائمة المناديب']] },
+      { k: 'nationality', l: 'الجنسية', t: 'text' }, { k: 'idNo', l: 'رقم الإقامة / البطاقة', t: 'text' },
+      { k: 'resExpiry', l: 'تاريخ انتهاء الإقامة', t: 'date' }, { k: 'passExpiry', l: 'تاريخ انتهاء الجواز', t: 'date' },
+      { k: 'drvExpiry', l: 'تاريخ انتهاء رخصة القيادة', t: 'date' }, { k: 'healthExpiry', l: 'تاريخ انتهاء البطاقة الصحية', t: 'date' }, { k: 'notes', l: 'ملاحظات', t: 'area' },
     ],
     search: r => [r.name, r.job, r.phone], sort: byName,
     canDel: r => (refUsed('tasks', t => t.assigneeId === r.id) || refUsed('expenses', x => x.employeeId === r.id) || refUsed('attendance', x => x.empId === r.id) || refUsed('payroll', x => x.empId === r.id)) ? 'لا يمكن حذف موظف مرتبط بمهام أو مصروفات. غيّر حالته إلى «منتهي الخدمة» بدلاً من ذلك.' : '',
-    card: r => { let o = 0; D.tasks.forEach(t => { if (t.assigneeId === r.id && t.status !== 'done') o++; }); const st = { active: ['على رأس العمل', 'green'], leave: ['إجازة', 'amber'], left: ['منتهي الخدمة', 'gray'] }[r.status || 'active']; return `<div class="li-ic">${ic('id')}</div><div class="li-main"><b>${esc(r.name)}</b><small>${esc(r.job || '')}${r.phone ? ' · <span dir="ltr">' + esc(r.phone) + '</span>' : ''}</small></div><div class="li-end"><span class="chip ${st[1]}">${st[0]}</span><small>${o} مهمة مفتوحة</small></div>`; },
+    card: r => { const dd = collectAlerts().filter(a => a.kind === 'emp' && a.id === r.id && a.due)[0]; let o = 0; D.tasks.forEach(t => { if (t.assigneeId === r.id && t.status !== 'done') o++; }); const st = { active: ['على رأس العمل', 'green'], leave: ['إجازة', 'amber'], left: ['منتهي الخدمة', 'gray'] }[r.status || 'active']; return `<div class="li-ic">${ic('id')}</div><div class="li-main"><b>${esc(r.name)}${dd ? ` <span class="chip ${LVL[dd.lvl][1]}">${esc(dd.title)}: ${leftTxt(dd.left)}</span>` : ''}</b><small>${esc(r.job || '')}${r.phone ? ' · <span dir="ltr">' + esc(r.phone) + '</span>' : ''}</small></div><div class="li-end"><span class="chip ${st[1]}">${st[0]}</span><small>${o} مهمة مفتوحة</small></div>`; },
     csv: () => [['الاسم', 'الوظيفة', 'الهاتف', 'البريد', 'الراتب', 'تاريخ التعيين'], [...D.employees.values()].sort(byName).map(r => [r.name, r.job, r.phone, r.email, num(r.salary), r.hireDate])],
   },
   expenses: {
@@ -2548,13 +2574,13 @@ function usersView() {
 
 /* ---------- الهيكل والتنقل ---------- */
 const NAV = [
-  ['', [['dash', 'home', 'الرئيسية'], ['orders', 'bike', 'الطلبات والتوصيل'], ['ordnew', 'plus', 'طلب جديد'], ['analytics', 'pie', 'التقارير والرسوم البيانية', 'reports']]],
+  ['', [['dash', 'home', 'الرئيسية'], ['alerts', 'bell', 'الوثائق والتنبيهات'], ['orders', 'bike', 'الطلبات والتوصيل'], ['ordnew', 'plus', 'طلب جديد'], ['analytics', 'pie', 'التقارير والرسوم البيانية', 'reports']]],
   ['الزبائن', [['customers', 'users', 'العملاء'], ['items', 'box', 'المنتجات وقائمة الأسعار'], ['categories', 'tag', 'التصنيفات']]],
   ['الموظفون', [['employees', 'id', 'الموظفون والمناديب'], ['hr/att', 'clock', 'الحضور والانصراف'], ['hr/leave', 'leave', 'الإجازات'], ['hr/adv', 'cash', 'السلف', 'expenses'], ['hr/pay', 'wallet', 'الرواتب', 'payroll'], ['tasks', 'task', 'المهام']]],
   ['الصندوق', [['finance', 'coin', 'الصندوق والمصروفات', 'expenses'], ['expenses', 'wallet', 'المصروفات', 'expenses'], ['incomes', 'download', 'الإيرادات الأخرى', 'expenses'], ['report/cash', 'receipt', 'حركة الصندوق', 'cash']]],
   ['النظام', [['users', 'lock', 'المستخدمون والصلاحيات', 'users'], ['settings', 'gear', 'الإعدادات والنسخ الاحتياطي', 'settings']]],
 ];
-const BOTTOM = [['dash', 'home', 'الرئيسية'], ['orders', 'bike', 'الطلبات'], ['ordnew', 'plus', 'طلب جديد'], ['hr', 'clock', 'الموظفون'], ['__more', 'menu', 'المزيد']];
+const BOTTOM = [['dash', 'home', 'الرئيسية'], ['orders', 'bike', 'الطلبات'], ['ordnew', 'plus', 'طلب جديد'], ['hr', 'clock', 'الموظفون'], ['alerts', 'bell', 'التنبيهات']];
 const VIEWS = {
   dash: () => opDash(), items: () => listView('items'), item: itemView, categories: () => listView('categories'), warehouses: () => listView('warehouses'),
   customers: () => listView('customers'), suppliers: () => listView('suppliers'), employees: () => listView('employees'), expenses: () => listView('expenses'),
@@ -2563,7 +2589,7 @@ const VIEWS = {
   party: partyView, vouchers: vouchersView, tasks: tasksView, reports: reportsView, report: reportView, settings: settingsView, log: logView, search: searchView,
   shop: shopView, login: loginView, users: usersView,
   pos: posView, analytics: opAnalytics, finance: financeView, incomes: () => listView('incomes'), hr: hrView,
-  orders: ordersView, order: orderView, ordnew: () => orderEditView(), ordedit: id => orderEditView(id),
+  alerts: alertsView, orders: ordersView, order: orderView, ordnew: () => orderEditView(), ordedit: id => orderEditView(id),
 };
 VIEWS.dash = opDash;
 const ROUTE_PERM = { users: 'users', analytics: 'reports', finance: 'expenses', incomes: 'expenses', reports: 'reports', report: 'reports', settings: 'settings', log: 'log', users: 'users', purchases: 'purchases', suppliers: 'suppliers', expenses: 'expenses', vouchers: 'vouchers' };
@@ -2599,6 +2625,7 @@ function route(keep) {
   $$('#side a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === cur || (cur === 'item' && a.dataset.r === 'items') || (cur === 'party' && a.dataset.r === args[0]) || ((cur === 'doc' || cur === 'docnew' || cur === 'docedit') && a.dataset.r === 'sales')));
   $$('#bottom a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === cur || (a.dataset.r === 'hr' && cur.startsWith('hr/')) || (cur === 'item' && a.dataset.r === 'items')));
   if (v.mount) { try { const p = v.mount(); if (p && p.catch) p.catch(e => { console.error(e); toast('خطأ: ' + e.message, 'err'); }); } catch (e) { console.error(e); toast('خطأ: ' + e.message, 'err'); } }
+  try { updBadge(); } catch (_) {}
   window.scrollTo(0, y);
 }
 function buildShell() {
@@ -2609,7 +2636,7 @@ function buildShell() {
     <a href="#" id="navInstall" class="install-link">${ic('install')}<span>تثبيت التطبيق</span></a>
     ${CLOUD && MODE === 'admin' ? `<a href="#" id="navOut" class="logout-link">${ic('lock')}<span>تسجيل الخروج</span></a>` : ''}</nav>${CREDIT}`;
   $('#bottom').innerHTML = BOTTOM.map(([r, i, t]) => r === '__more' ? `<button id="moreBtn">${ic(i)}<span>${t}</span></button>` : `<a href="#/${r}" data-r="${r}">${ic(i)}<span>${t}</span></a>`).join('');
-  $('#menuBtn').onclick = openDrawer; $('#moreBtn').onclick = openDrawer; $('#backdrop').onclick = closeDrawer;
+  $('#menuBtn').onclick = openDrawer; const mb0 = $('#moreBtn'); if (mb0) mb0.onclick = openDrawer; $('#backdrop').onclick = closeDrawer;
   $('#searchBtn').onclick = () => go('orders/all');
   $('#navInstall').onclick = e => { e.preventDefault(); closeDrawer(); installApp(); };
   const lo = $('#navOut'); if (lo) lo.onclick = e => { e.preventDefault(); closeDrawer(); logout(); };
@@ -3531,10 +3558,11 @@ function opDash() {
     html: `<div class="hero"><div><small>${new Date().toLocaleDateString('ar', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</small><h2>${esc(SET.company)}</h2><p>الطلبات والتوصيل · الموظفون والرواتب</p></div>${can('cash') ? `<div class="hero-cash"><small>رصيد الصندوق</small><b>${money(cashBalance())}</b></div>` : ''}</div>
       ${!SET.lastBackup || (Date.now() - SET.lastBackup) > 7 * 864e5 ? (hasData && can('backup') ? `<a class="alert" href="#/settings">${ic('alert')} بياناتك محفوظة على هذا الجهاز فقط — خذ نسخة احتياطية الآن</a>` : '') : ''}
       ${!hasData ? `<div class="welcome card"><h3>مرحباً بك 👋</h3><p>ابدأ بإدخال اسم منشأتك ومناطق التوصيل من الإعدادات، ثم أضف المنتجات (قائمة الأسعار) والموظفين والمناديب.</p><div class="qa-row"><a class="btn pri" href="#/settings">${ic('gear')} الإعدادات</a><a class="btn ghost" href="#/items">${ic('box')} المنتجات</a><a class="btn ghost" href="#/employees">${ic('id')} الموظفون</a></div></div>` : ''}
+      ${(() => { const al = dueAlerts(); return al.length ? `<div class="card al-home"><div class="card-h"><h3>${ic('bell')} تنبيهات تحتاج انتباهك (${al.length})</h3><a href="#/alerts">الكل</a></div><div class="al-list">${al.slice(0, 4).map(alertRow).join('')}</div></div>` : ''; })()}
       <div class="quick">
         <a href="#/ordnew" class="q pos-q">${ic('plus')}<span>طلب جديد</span></a>
         <a href="#/orders" class="q">${ic('bike')}<span>الطلبات</span></a>
-        <a href="#/hr/att" class="q">${ic('clock')}<span>الحضور</span></a>
+        <a href="#/alerts" class="q">${ic('bell')}<span>التنبيهات</span></a>
         ${can('payroll') ? `<a href="#/hr/pay" class="q">${ic('wallet')}<span>الرواتب</span></a>` : `<a href="#/hr/leave" class="q">${ic('leave')}<span>الإجازات</span></a>`}
         ${can('expenses') ? `<a href="#/finance" class="q">${ic('coin')}<span>الصندوق</span></a>` : `<a href="#/customers" class="q">${ic('users')}<span>العملاء</span></a>`}
         ${can('reports') ? `<a href="#/analytics" class="q">${ic('pie')}<span>التقارير</span></a>` : `<a href="#/tasks" class="q">${ic('task')}<span>المهام</span></a>`}
@@ -3549,7 +3577,6 @@ function opDash() {
       </div>
       <div class="grid2">
         <div class="card"><div class="card-h"><h3>الطلبات النشطة</h3><a href="#/orders/active">الكل</a></div>${act.length ? `<div class="ord-list mini">${act.slice(0, 6).map(ordCard).join('')}</div>` : '<p class="muted">لا توجد طلبات قيد التنفيذ 👍</p>'}</div>
-        <div class="card"><div class="card-h"><h3>الطلبات آخر 14 يوماً</h3>${can('reports') ? '<a href="#/analytics">التقارير</a>' : ''}</div>${barChart(days.map(d => d.slice(8)), [{ n: 'عدد الطلبات', c: 'c1', v: cnt }])}<div class="card-h" style="margin-top:12px"><h3>قيمة الطلبات</h3></div>${barChart(days.map(d => d.slice(8)), [{ n: 'القيمة', c: 'c2', v: rev }], { h: 150 })}</div>
         ${pendL.length && can('payroll') ? `<div class="card"><div class="card-h"><h3>إجازات بانتظار موافقتك</h3><a href="#/hr/leave">الإجازات</a></div><div class="mini-list">${pendL.slice(0, 6).map(l => `<a href="#/hr/leave"><span><b>${esc(D.employees.get(l.empId)?.name || '')}</b> <small>${LTM[l.type]} · ${fdate(l.from)} ← ${fdate(l.to)}</small></span><span class="chip amber">${leaveDays(l, l.from, l.to)} يوم</span></a>`).join('')}</div></div>` : ''}
       </div>`,
     mount() { const l = $('.ord-list.mini'); if (l) l.onclick = e => ordCardClick(e); },
@@ -3599,6 +3626,222 @@ function opAnalytics() {
   };
 }
 
+/* =====================================================================
+   الوثائق والتنبيهات: إقامات الموظفين، وثائق المنشأة، مواعيد الرواتب
+   تصميم Wail Elzain
+   ===================================================================== */
+Object.assign(ICONS, {
+  bell: '<path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 003.4 0"/>',
+  cal: '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/><path d="M12 13v4M10 15h4"/>',
+  refresh: '<path d="M20 11a8 8 0 10-2.3 5.7"/><path d="M20 4v7h-7"/>',
+});
+const DOC_TYPES_DEF = ['الرخصة التجارية', 'السجل التجاري', 'رخصة البلدية', 'شهادة الدفاع المدني', 'عقد الإيجار', 'بطاقة غرفة التجارة', 'التأمين', 'ملكية / رخصة مركبة', 'أخرى'];
+const EMP_DOCS = [['resExpiry', 'الإقامة'], ['passExpiry', 'جواز السفر'], ['drvExpiry', 'رخصة القيادة'], ['healthExpiry', 'البطاقة الصحية']];
+const ALERT_STEPS = [120, 90, 60, 30, 14, 7, 1];
+const alertCfg = () => { const c = { id: 'alerts', types: DOC_TYPES_DEF, days: [90, 60, 30], payDay: 28, payBefore: 3, notify: false, ...(D.meta.get('alerts') || {}) }; c.days = (c.days || []).map(Number).filter(n => n > 0); if (!c.days.length) c.days = [30]; return c; };
+const daysTo = d => Math.round((new Date(d + 'T12:00:00') - new Date(today() + 'T12:00:00')) / 864e5);
+const leftTxt = n => n < 0 ? `انتهت منذ ${-n} يوم` : n === 0 ? 'تنتهي اليوم' : `متبقي ${n} يوم`;
+function payDateOf(m) { const C = alertCfg(); const last = +monthEnd(m).slice(8); return m + '-' + String(Math.min(Math.max(1, +C.payDay || 28), last)).padStart(2, '0'); }
+function collectAlerts() {
+  const C = alertCfg(), out = [];
+  const add = o => {
+    const days = (o.days && o.days.length ? o.days : C.days).map(Number).sort((a, b) => b - a);
+    const left = daysTo(o.date), mx = Math.max(...days);
+    const lvl = left < 0 ? 'exp' : left <= Math.min(30, mx) ? 'urg' : left <= mx ? 'warn' : 'ok';
+    out.push({ ...o, days, left, lvl, due: lvl !== 'ok' });
+  };
+  for (const p of D.papers.values()) if (p.expiry) add({ key: 'p_' + p.id, kind: 'paper', id: p.id, title: p.type || 'وثيقة', sub: (p.number ? 'رقم ' + p.number + ' · ' : '') + (p.owner && D.employees.get(p.owner) ? D.employees.get(p.owner).name : 'المنشأة'), date: p.expiry, days: p.days, link: 'alerts/papers' });
+  for (const e of D.employees.values()) { if ((e.status || 'active') === 'left') continue; EMP_DOCS.forEach(([k, l]) => { if (e[k]) add({ key: 'e_' + e.id + '_' + k, kind: 'emp', id: e.id, title: l, sub: e.name, date: e[k], link: 'alerts/emp' }); }); }
+  const emps = activeEmps().filter(e => num(e.salary) > 0);
+  if (emps.length) {
+    const m = curMonth(), unpaid = emps.filter(e => !D.payroll.has(payId(m, e.id))).length;
+    let pm = m, unp = unpaid;
+    if (!unpaid) { pm = addMonths(m, 1); unp = emps.length; }
+    const pd = payDateOf(pm), left = daysTo(pd);
+    const lvl = left < 0 ? 'exp' : left <= +C.payBefore ? 'urg' : 'ok';
+    out.push({ key: 'pay_' + pm, kind: 'pay', title: 'صرف رواتب ' + monthName(pm), sub: unp + ' موظف لم يُصرف لهم', date: pd, days: [+C.payBefore || 3], left, lvl, due: lvl !== 'ok', link: 'hr/pay' });
+  }
+  return out.sort((a, b) => a.left - b.left);
+}
+const dueAlerts = () => collectAlerts().filter(a => a.due);
+function updBadge() {
+  const n = dueAlerts().length;
+  $$('#bottom a[data-r="alerts"], #side a[data-r="alerts"]').forEach(a => { let b = $('.nbadge', a); if (!n) { b?.remove(); return; } if (!b) { b = document.createElement('i'); b.className = 'nbadge'; a.appendChild(b); } b.textContent = n > 99 ? '99+' : n; });
+}
+const LVL = { exp: ['منتهية', 'red'], urg: ['عاجل', 'red'], warn: ['قريباً', 'amber'], ok: ['سارية', 'green'] };
+const alertRow = a => `<a class="al-row lv-${a.lvl}" href="#/${a.link}"><div class="al-ic">${ic(a.kind === 'pay' ? 'wallet' : a.kind === 'emp' ? 'id' : 'file')}</div><div class="al-main"><b>${esc(a.title)}</b><small>${esc(a.sub || '')} · ${fdate(a.date)}</small></div><div class="al-end"><span class="chip ${LVL[a.lvl][1]}">${a.kind === 'pay' && a.left >= 0 ? (a.left === 0 ? 'اليوم' : 'بعد ' + a.left + ' يوم') : leftTxt(a.left)}</span></div></a>`;
+
+/* ---------- الصفحة ---------- */
+function alertsView(tab) {
+  const tabs = [['due', 'التنبيهات', 'bell'], ['papers', 'وثائق المنشأة', 'file'], ['emp', 'وثائق الموظفين', 'id'], ['set', 'الإعدادات', 'gear']];
+  if (!tabs.some(t => t[0] === tab)) tab = 'due';
+  const V = tab === 'papers' ? papersTab() : tab === 'emp' ? empDocsTab() : tab === 'set' ? alertSetTab() : dueTab();
+  return {
+    title: 'الوثائق والتنبيهات',
+    html: `<div class="tabs">${tabs.map(([k, l, i]) => `<a href="#/alerts/${k}" class="${k === tab ? 'on' : ''}">${ic(i)} ${l}</a>`).join('')}</div>${V.html}`,
+    mount: V.mount,
+  };
+}
+const AL = { all: false };
+function dueTab() {
+  const all = collectAlerts(), rows = AL.all ? all : all.filter(a => a.due);
+  const C = alertCfg(), perm = 'Notification' in window ? Notification.permission : 'unsupported';
+  const cnt = { exp: 0, urg: 0, warn: 0 }; all.forEach(a => { if (cnt[a.lvl] !== undefined) cnt[a.lvl]++; });
+  return {
+    html: `<div class="al-sum"><div class="as red"><b>${cnt.exp}</b><span>منتهية</span></div><div class="as red2"><b>${cnt.urg}</b><span>عاجلة</span></div><div class="as amber"><b>${cnt.warn}</b><span>قريبة</span></div><div class="as"><b>${all.length}</b><span>كل المواعيد</span></div></div>
+      ${perm !== 'granted' || !C.notify ? `<div class="alert info">${ic('bell')} فعّل إشعارات الهاتف ليصلك تنبيه عند فتح التطبيق كل يوم <button class="btn pri sm" id="alNotif">تفعيل الإشعارات</button></div>` : ''}
+      <div class="filters"><div class="seg sm" id="alF"><button data-a="0" class="${AL.all ? '' : 'on'}">المستحقة (${all.filter(a => a.due).length})</button><button data-a="1" class="${AL.all ? 'on' : ''}">كل المواعيد</button></div><span class="sp"></span><button class="btn ghost sm" id="alIcs">${ic('cal')} إضافة الكل لتقويم الهاتف</button></div>
+      <div class="al-list">${rows.length ? rows.map(alertRow).join('') : empty(all.length ? 'لا توجد تنبيهات مستحقة الآن 👍' : 'لا توجد مواعيد مسجلة بعد', all.length ? 'اضغط «كل المواعيد» لعرض الجميع' : 'أضف وثائق المنشأة، أو تواريخ الإقامة في بيانات الموظفين')}</div>
+      <p class="muted small">التنبيه يبدأ قبل الانتهاء بـ ${C.days.slice().sort((a, b) => b - a).join(' و ')} يوماً (يمكن تغييرها من الإعدادات أو لكل وثيقة). للحصول على منبّه حتى والتطبيق مغلق، استخدم «إضافة الكل لتقويم الهاتف».</p>`,
+    mount() {
+      $('#alF').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; AL.all = b.dataset.a === '1'; refresh(); };
+      $('#alIcs').onclick = () => exportIcs(collectAlerts());
+      const n = $('#alNotif'); if (n) n.onclick = enableNotify;
+    },
+  };
+}
+function papersTab() {
+  const rows = collectAlerts().filter(a => a.kind === 'paper');
+  return {
+    html: `<div class="filters"><span class="muted">الرخصة التجارية، السجل التجاري، العقود وكل الأوراق الحكومية.</span><span class="sp"></span><button class="btn pri" id="ppAdd">${ic('plus')} إضافة وثيقة</button></div>
+      <div class="al-list">${rows.length ? rows.map(a => { const p = D.papers.get(a.id); return `<div class="al-row lv-${a.lvl}" data-p="${a.id}">${p.img ? `<img class="al-img" src="${esc(p.img)}" alt="">` : `<div class="al-ic">${ic('file')}</div>`}<div class="al-main"><b>${esc(a.title)}</b><small>${esc(a.sub)} · ينتهي ${fdate(a.date)}</small></div><div class="al-end"><span class="chip ${LVL[a.lvl][1]}">${leftTxt(a.left)}</span><span class="al-act"><button class="icon-btn soft" data-renew title="تجديد">${ic('refresh')}</button><button class="icon-btn soft" data-cal title="إضافة للتقويم">${ic('cal')}</button></span></div></div>`; }).join('') : empty('لا توجد وثائق بعد', 'اضغط «إضافة وثيقة» وسجّل تاريخ الانتهاء')}</div>`,
+    mount() {
+      $('#ppAdd').onclick = () => paperModal();
+      $$('[data-p]').forEach(r => r.onclick = e => {
+        const p = D.papers.get(r.dataset.p); if (!p) return;
+        if (e.target.closest('[data-renew]')) return renewModal(p);
+        if (e.target.closest('[data-cal]')) return exportIcs(collectAlerts().filter(a => a.kind === 'paper' && a.id === p.id), p.type);
+        paperModal(p);
+      });
+    },
+  };
+}
+function empDocsTab() {
+  const emps = [...D.employees.values()].filter(e => (e.status || 'active') !== 'left').sort(byName);
+  const cell = d => { if (!d) return '<td class="muted">—</td>'; const n = daysTo(d), C = alertCfg(), mx = Math.max(...C.days); const c = n < 0 || n <= Math.min(30, mx) ? 'red' : n <= mx ? 'amber' : 'green'; return `<td><span class="chip ${c}">${fdate(d)}</span><small class="dleft">${leftTxt(n)}</small></td>`; };
+  return {
+    html: `<div class="filters"><span class="muted">اضغط على الموظف لإدخال تاريخ انتهاء الإقامة والجواز والرخص.</span></div>
+      ${emps.length ? `<div class="card"><div class="tbl-wrap"><table class="tbl emp-docs"><thead><tr><th>الموظف</th>${EMP_DOCS.map(([, l]) => `<th>${l}</th>`).join('')}</tr></thead><tbody>${emps.map(e => `<tr data-e="${e.id}"><td><b>${esc(e.name)}</b>${e.idNo ? `<small class="dleft">${esc(e.idNo)}</small>` : ''}</td>${EMP_DOCS.map(([k]) => cell(e[k])).join('')}</tr>`).join('')}</tbody></table></div></div>` : empty('لا يوجد موظفون', 'أضف الموظفين أولاً')}`,
+    mount() { $$('tr[data-e]').forEach(r => r.onclick = () => formModal('employees', r.dataset.e, { onSave: () => refresh() })); },
+  };
+}
+function alertSetTab() {
+  const C = alertCfg();
+  return {
+    html: `<div class="card"><div class="card-h"><h3>${ic('bell')} موعد التنبيه قبل الانتهاء</h3></div><p class="muted small">يُطبق على الإقامات والجوازات وكل الوثائق، إلا إذا حددت موعداً خاصاً للوثيقة.</p><div class="chk-row" id="asD">${ALERT_STEPS.map(d => `<label class="chk"><input type="checkbox" value="${d}" ${C.days.includes(d) ? 'checked' : ''}><span>${d === 1 ? 'قبل يوم' : d >= 60 && d % 30 === 0 ? 'قبل ' + (d / 30) + ' أشهر' : d === 30 ? 'قبل شهر' : 'قبل ' + d + ' يوم'}</span></label>`).join('')}</div>
+        <label class="fld"><span>موعد إضافي (عدد الأيام)</span><input class="inp" id="asX" inputmode="numeric" placeholder="مثال: 45" value="${esc(C.days.filter(d => !ALERT_STEPS.includes(d)).join('، '))}"></label></div>
+      <div class="card"><div class="card-h"><h3>${ic('wallet')} مواعيد صرف الرواتب</h3></div><div class="form-grid"><label class="fld"><span>يوم صرف الرواتب من كل شهر</span><input class="inp" id="asPd" inputmode="numeric" value="${esc(C.payDay)}"></label><label class="fld"><span>التنبيه قبلها بـ (أيام)</span><input class="inp" id="asPb" inputmode="numeric" value="${esc(C.payBefore)}"></label></div></div>
+      <div class="card"><div class="card-h"><h3>${ic('file')} أنواع الوثائق</h3></div><p class="muted small">نوع في كل سطر. أضف أو احذف ما تريد.</p><textarea class="inp" id="asT" rows="8">${esc((C.types || []).join('\n'))}</textarea></div>
+      <div class="card"><div class="card-h"><h3>${ic('bell')} إشعارات الهاتف</h3><span class="chip ${C.notify && ('Notification' in window) && Notification.permission === 'granted' ? 'green' : 'gray'}">${C.notify && ('Notification' in window) && Notification.permission === 'granted' ? 'مفعّلة' : 'غير مفعّلة'}</span></div><p class="muted small">يظهر إشعار بالتنبيهات المستحقة مرة كل يوم عند فتح التطبيق، وقد يظهر أيضاً والتطبيق مغلق على بعض الهواتف. للمنبّه المضمون استخدم «إضافة الكل لتقويم الهاتف».</p><div class="qa-row"><button class="btn ghost" id="asN">${ic('bell')} تفعيل الإشعارات</button><button class="btn ghost" id="asIcs">${ic('cal')} إضافة الكل لتقويم الهاتف</button></div></div>
+      <div class="sticky-actions"><span class="sp"></span><button class="btn pri" id="asSave">${ic('check')} حفظ الإعدادات</button></div>`,
+    mount() {
+      $('#asN').onclick = enableNotify;
+      $('#asIcs').onclick = () => exportIcs(collectAlerts());
+      $('#asSave').onclick = async () => {
+        const days = [...new Set([...$$('#asD input:checked').map(i => +i.value), ...normDigits($('#asX').value).split(/[^\d]+/).map(Number).filter(n => n > 0 && n < 1000)])].sort((a, b) => b - a);
+        if (!days.length) return toast('اختر موعد تنبيه واحداً على الأقل', 'err');
+        const pd = Math.round(num($('#asPd').value)); if (pd < 1 || pd > 31) return toast('يوم الصرف بين 1 و 31', 'err');
+        const types = [...new Set($('#asT').value.split('\n').map(s => s.trim()).filter(Boolean))];
+        try { await commit([{ s: 'meta', put: { ...alertCfg(), days, payDay: pd, payBefore: Math.max(0, Math.round(num($('#asPb').value))), types: types.length ? types : DOC_TYPES_DEF } }, logOp('تعديل', 'إعدادات التنبيهات', '')]); } catch (x) { return toast(x.message, 'err'); }
+        toast('تم حفظ الإعدادات'); refresh();
+      };
+    },
+  };
+}
+
+/* ---------- نافذة الوثيقة ---------- */
+function paperModal(p) {
+  const C = alertCfg(), isNew = !p;
+  p = p || { type: C.types[0] || '', owner: '', number: '', issue: '', expiry: '', days: [], notes: '', img: '' };
+  const own = p.days && p.days.length ? p.days : [];
+  const sh = modal(isNew ? 'إضافة وثيقة' : 'تعديل وثيقة', `<div class="form-grid">
+      <label class="fld"><span>نوع الوثيقة <i class="req">*</i></span><input class="inp" id="pT" list="pTL" value="${esc(p.type)}"><datalist id="pTL">${C.types.map(t => `<option value="${esc(t)}">`).join('')}</datalist></label>
+      <label class="fld"><span>تخص</span><select class="inp" id="pO"><option value="">المنشأة</option>${activeEmps().map(e => `<option value="${e.id}" ${p.owner === e.id ? 'selected' : ''}>${esc(e.name)}</option>`).join('')}</select></label>
+      <label class="fld"><span>رقم الوثيقة</span><input class="inp" id="pN" value="${esc(p.number || '')}"></label>
+      <label class="fld"><span>تاريخ الإصدار</span><input class="inp" type="date" id="pI" value="${esc(p.issue || '')}"></label>
+      <label class="fld"><span>تاريخ الانتهاء <i class="req">*</i></span><input class="inp" type="date" id="pE" value="${esc(p.expiry || '')}"></label>
+      <div class="fld full"><span>التنبيه قبل الانتهاء</span><label class="sw"><input type="checkbox" id="pDef" ${own.length ? '' : 'checked'}><span>حسب الإعداد العام (${C.days.join('، ')} يوم)</span></label><div class="chk-row" id="pD" ${own.length ? '' : 'hidden'}>${ALERT_STEPS.map(d => `<label class="chk"><input type="checkbox" value="${d}" ${own.includes(d) ? 'checked' : ''}><span>${d} يوم</span></label>`).join('')}</div></div>
+      <div class="fld full"><span>صورة الوثيقة (اختياري)</span><div class="img-fld"><div class="img-prev" id="pImgP">${p.img ? `<img src="${esc(p.img)}" alt="">` : ic('file')}</div><label class="btn ghost sm">${ic('upload')} من الأستوديو / الكاميرا<input type="file" accept="image/*" id="pImgF" hidden></label>${p.img ? `<button type="button" class="btn ghost sm" id="pImgX">${ic('trash')} حذف الصورة</button>` : ''}</div></div>
+      <label class="fld full"><span>ملاحظات</span><textarea class="inp" id="pNt" rows="2">${esc(p.notes || '')}</textarea></label>
+      ${(p.history || []).length ? `<div class="fld full"><span>سجل التجديد</span><small class="muted">${p.history.map(h => 'انتهاء سابق ' + fdate(h.expiry) + ' — جُدد ' + fdt(h.at)).join('<br>')}</small></div>` : ''}
+    </div><div class="sheet-actions">${!isNew ? `<button class="btn danger ghost" id="pDel">${ic('trash')} حذف</button>` : ''}<span class="sp"></span><button class="btn ghost" data-close>إلغاء</button><button class="btn pri" id="pOk">${ic('check')} حفظ</button></div>`);
+  let img = p.img || '';
+  $('#pDef', sh).onchange = e => { $('#pD', sh).hidden = e.target.checked; };
+  $('#pImgF', sh).onchange = async e => { const f = e.target.files[0]; if (!f) return; try { img = await resizeImage(f, 900); $('#pImgP', sh).innerHTML = `<img src="${img}" alt="">`; } catch (_) { toast('تعذر قراءة الصورة', 'err'); } };
+  const ix = $('#pImgX', sh); if (ix) ix.onclick = () => { img = ''; $('#pImgP', sh).innerHTML = ic('file'); };
+  $('#pOk', sh).onclick = async () => {
+    const t = $('#pT', sh).value.trim(), ex = $('#pE', sh).value;
+    if (!t) return toast('اكتب نوع الوثيقة', 'err'); if (!ex) return toast('أدخل تاريخ الانتهاء', 'err');
+    const days = $('#pDef', sh).checked ? [] : $$('#pD input:checked', sh).map(i => +i.value);
+    if (!$('#pDef', sh).checked && !days.length) return toast('اختر موعد تنبيه واحداً على الأقل', 'err');
+    const n = { ...p, id: p.id || uid(), createdAt: p.createdAt || Date.now(), updatedAt: Date.now(), type: t, owner: $('#pO', sh).value, number: $('#pN', sh).value.trim(), issue: $('#pI', sh).value, expiry: ex, days, notes: $('#pNt', sh).value.trim(), img };
+    const ops = [{ s: 'papers', put: n }, logOp(isNew ? 'إضافة' : 'تعديل', 'وثيقة', t)];
+    const C2 = alertCfg(); if (!C2.types.includes(t)) ops.push({ s: 'meta', put: { ...C2, types: [...C2.types, t] } });
+    try { await commit(ops); } catch (x) { return toast(x.message, 'err'); }
+    closeModal(); toast('تم الحفظ'); refresh();
+  };
+  const d = $('#pDel', sh); if (d) d.onclick = async () => { if (!await ask(`حذف «${esc(p.type)}»؟`, { ok: 'حذف', danger: true })) return; try { await commit([{ s: 'papers', del: p.id }, logOp('حذف', 'وثيقة', p.type)]); } catch (x) { return toast(x.message, 'err'); } closeModal(); refresh(); };
+}
+function renewModal(p) {
+  const nx = (() => { if (!p.expiry) return ''; const d = new Date(p.expiry + 'T12:00:00'); d.setFullYear(d.getFullYear() + 1); return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 10); })();
+  const sh = modal('تجديد ' + p.type, `<div class="form-grid"><div class="fld"><span>الانتهاء الحالي</span><b>${fdate(p.expiry)}</b></div><label class="fld"><span>تاريخ الانتهاء الجديد <i class="req">*</i></span><input class="inp" type="date" id="rnE" value="${nx}"></label></div><div class="sheet-actions"><span class="sp"></span><button class="btn ghost" data-close>إلغاء</button><button class="btn pri" id="rnOk">${ic('check')} حفظ التجديد</button></div>`);
+  $('#rnOk', sh).onclick = async () => {
+    const e = $('#rnE', sh).value; if (!e) return toast('أدخل التاريخ الجديد', 'err');
+    try { await commit([{ s: 'papers', put: { ...p, expiry: e, history: [...(p.history || []), { expiry: p.expiry, at: Date.now() }], updatedAt: Date.now() } }, logOp('تجديد', 'وثيقة', p.type)]); } catch (x) { return toast(x.message, 'err'); }
+    closeModal(); toast('تم التجديد'); refresh();
+  };
+}
+
+/* ---------- التقويم والإشعارات ---------- */
+function exportIcs(items, name) {
+  if (!items.length) return toast('لا توجد مواعيد لإضافتها', 'err');
+  const C = alertCfg();
+  const e2 = s => String(s || '').replace(/\\/g, '\\\\').replace(/[,;]/g, m => '\\' + m).replace(/\n/g, '\\n');
+  const stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Wail Elzain//Orders Payroll//AR', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH'];
+  const alarm = (t, txt) => L.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + e2(txt), 'TRIGGER:' + (t ? '-P' + t + 'D' : 'PT0M'), 'END:VALARM');
+  items.filter(a => a.kind !== 'pay' && a.left >= 0).forEach(a => {
+    const d = a.date.replace(/-/g, '');
+    L.push('BEGIN:VEVENT', 'UID:' + a.key + '-' + d + '@ordpay', 'DTSTAMP:' + stamp, 'DTSTART:' + d + 'T090000', 'DTEND:' + d + 'T093000', 'SUMMARY:' + e2('انتهاء ' + a.title + (a.sub ? ' — ' + a.sub : '')), 'DESCRIPTION:' + e2((SET.company || '') + '\nتاريخ الانتهاء: ' + fdate(a.date)));
+    [...new Set([...a.days, 0])].forEach(t => alarm(t, t ? `${a.title} (${a.sub}) ينتهي بعد ${t} يوم` : `${a.title} (${a.sub}) ينتهي اليوم`));
+    L.push('END:VEVENT');
+  });
+  if (activeEmps().some(e => num(e.salary) > 0) && (!name || items.some(a => a.kind === 'pay'))) {
+    const day = +C.payDay || 28, cm = curMonth(), pd = (day > 28 ? monthEnd(cm) : payDateOf(cm)).replace(/-/g, '');
+    L.push('BEGIN:VEVENT', 'UID:salary-day@ordpay', 'DTSTAMP:' + stamp, 'DTSTART:' + pd + 'T090000', 'DTEND:' + pd + 'T093000', 'RRULE:FREQ=MONTHLY;BYMONTHDAY=' + (day > 28 ? -1 : day), 'SUMMARY:' + e2('موعد صرف رواتب الموظفين'), 'DESCRIPTION:' + e2(SET.company || ''));
+    if (+C.payBefore) alarm(+C.payBefore, `صرف الرواتب بعد ${C.payBefore} يوم`);
+    alarm(0, 'اليوم موعد صرف الرواتب');
+    L.push('END:VEVENT');
+  }
+  L.push('END:VCALENDAR');
+  download((name ? 'تنبيه ' + name : 'تنبيهات الوثائق والرواتب').replace(/[^\p{L}\p{N} ._-]/gu, '') + '.ics', L.join('\r\n'), 'text/calendar;charset=utf-8');
+  toast('افتح الملف واختر «التقويم» لإضافة المنبّهات');
+}
+async function enableNotify() {
+  if (!('Notification' in window)) return toast('الإشعارات غير مدعومة على هذا المتصفح — استخدم «إضافة للتقويم»', 'err');
+  let p = Notification.permission;
+  if (p !== 'granted') p = await Notification.requestPermission();
+  if (p !== 'granted') return toast('لم يتم السماح بالإشعارات. فعّلها من إعدادات المتصفح للموقع', 'err');
+  try { await commit([{ s: 'meta', put: { ...alertCfg(), notify: true } }]); } catch (_) {}
+  try { const r = await navigator.serviceWorker?.ready; if (r && 'periodicSync' in r) { try { const st = await navigator.permissions.query({ name: 'periodic-background-sync' }); if (st.state === 'granted') await r.periodicSync.register('ordpay-alerts', { minInterval: 12 * 3600 * 1000 }); } catch (_) {} } } catch (_) {}
+  localStorage.removeItem('ordpay_notified');
+  await notifyDue(true);
+  toast('تم تفعيل الإشعارات'); refresh();
+}
+async function notifyDue(force) {
+  const C = alertCfg();
+  if (!C.notify || !('Notification' in window) || Notification.permission !== 'granted') return;
+  const t = today(); if (!force && localStorage.getItem('ordpay_notified') === t) return;
+  const due = dueAlerts(); if (!due.length && !force) return;
+  const body = due.length ? due.slice(0, 5).map(a => `• ${a.title}${a.sub ? ' (' + a.sub + ')' : ''}: ${a.kind === 'pay' && a.left >= 0 ? (a.left ? 'بعد ' + a.left + ' يوم' : 'اليوم') : leftTxt(a.left)}`).join('\n') + (due.length > 5 ? `\n+ ${due.length - 5} أخرى` : '') : 'لا توجد تنبيهات مستحقة الآن 👍';
+  try {
+    const r = await navigator.serviceWorker?.ready;
+    const opt = { body, icon: 'icon-192.png', badge: 'icon-192.png', tag: 'ordpay-alerts', dir: 'rtl', lang: 'ar', data: { url: './#/alerts' } };
+    if (r) await r.showNotification(due.length ? `تنبيهات (${due.length}) — ${SET.company}` : SET.company, opt); else new Notification(SET.company, opt);
+    localStorage.setItem('ordpay_notified', t);
+  } catch (e) { console.error(e); }
+}
+
 /* ---------- التشغيل ---------- */
 function bootRescue(msg) {
   const sp = $('#splash'); if (!sp || BOOTED) return;
@@ -3634,11 +3877,13 @@ async function boot() {
   applyTheme(); setBrand();
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
   window.addEventListener('hashchange', () => { if (STALE) STALE = false; route(); });
-  window.addEventListener('afterprint', () => document.body.classList.remove('printing'));
   if (MODE === 'admin' && SET.pin) showLock();
   if (!location.hash || location.hash === '#' || location.hash === '#/' || /access_token|type=recovery/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + (MODE === 'admin' ? '#/dash' : '#/shop'));
   stage('');
   route(); BOOTED = true;
+  try { screen.orientation?.lock?.('portrait')?.catch?.(() => {}); } catch (_) {}
+  setTimeout(() => { notifyDue().catch(() => {}); }, 2500);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { try { updBadge(); } catch (_) {} notifyDue().catch(() => {}); } });
   $('#splash')?.classList.add('gone'); setTimeout(() => $('#splash')?.remove(), 600);
   if (CFG_FIXED && MODE === 'admin' && ROLE === 'owner') setTimeout(() => toast('تنبيه: ملف config.js فيه خطأ كتابة (علامة \' أو فاصلة ناقصة). التطبيق يعمل، لكن يُفضّل تصحيحه.', 'err'), 1500);
   if (NEED_SETUP) { NEED_SETUP = false; try { await offerLocalUpload(); await ensureBase(); refresh(); } catch (e) { console.error(e); toast('خطأ: ' + e.message, 'err'); } }
