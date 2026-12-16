@@ -1,0 +1,25 @@
+{
+  "id": "./?app=ordpay",
+  "name": "مدير الطلبات والرواتب",
+  "short_name": "طلبات ورواتب",
+  "description": "طلبات الزبائن والتوصيل والمناديب، الحضور والإجازات والسلف والرواتب، الصندوق والتقارير — تصميم Wail Elzain",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#4e1f6d",
+  "theme_color": "#4e1f6d",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "طلب جديد", "url": "./#/ordnew", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "الطلبات", "url": "./#/orders", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] },
+    { "name": "الحضور", "url": "./#/hr/att", "icons": [{ "src": "icon-192.png", "sizes": "192x192" }] }
+  ]
+}
