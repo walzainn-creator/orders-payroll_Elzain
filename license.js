@@ -10,7 +10,7 @@
   var OWNER_EMAIL = 'walzainn@gmail.com';
   var OWNER_WA = '96894705916';
   var CODES_URL = 'https://walzainn-creator.github.io/orders-payroll_Elzain/codes.html';                 // رقم واتساب المصمم مع رمز الدولة بدون + أو أصفار
-  var TRIAL_MIN = 10;                       // مدة التجربة بالدقائق
+  var TRIAL_MIN = 1;                       // مدة التجربة بالدقائق
   var KEY = 'mnst_lic_v1';
   var P = ['mN', 'sh', '@T', 'i-W', 'aiL', '#El', 'zA', 'in', '-26'];  // جزء من مفتاح توليد الرموز
   var ALPHA = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
