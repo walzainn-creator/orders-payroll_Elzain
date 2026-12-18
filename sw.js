@@ -1,6 +1,6 @@
 // منشأتي — service worker — Design Wail Elzain
 // عند نشر نسخة جديدة: غيّر رقم الإصدار هنا وفي version.json وفي APP_VER داخل index.html
-const VER = '3.0';
+const VER = '3.1';
 const CACHE = 'ordpay-v3-' + VER;
 const LIBC = 'ordpay-lib';
 const ASSETS = ['./', './index.html', './manifest.json', './version.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
