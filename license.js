@@ -7,7 +7,7 @@
 */
 (function () {
   'use strict';
-  var OWNER_EMAIL = 'WAIL_BUSINESS_LTD@proto.me';
+  var OWNER_EMAIL = 'walzainn@gmail.com';
   var TRIAL_MIN = 10;                       // مدة التجربة بالدقائق
   var KEY = 'mnst_lic_v1';
   var P = ['mN', 'sh', '@T', 'i-W', 'aiL', '#El', 'zA', 'in', '-26'];  // جزء من مفتاح توليد الرموز
