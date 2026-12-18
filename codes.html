@@ -37,6 +37,7 @@ button,a.b{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;
     <p>اكتب إيميل العميل (نفس الإيميل اللي سجّل فيه داخل التطبيق) واضغط توليد.</p>
     <label>اسم العميل</label><input id="nm" placeholder="مثال: سالم">
     <label>إيميل العميل</label><input id="em" type="email" dir="ltr" placeholder="name@example.com">
+    <label>رقم واتساب العميل (اختياري)</label><input id="ph" type="tel" dir="ltr" placeholder="9XXXXXXX">
     <button class="g" id="mk">توليد الرمز</button>
     <div id="out" class="hide">
       <div class="code" id="code"></div>
@@ -76,7 +77,8 @@ button,a.b{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;
       'طريقة التفعيل:\n1️⃣ افتح التطبيق\n2️⃣ اكتب إيميلك المسجّل: ' + e + '\n3️⃣ دخّل الرمز واضغط "فعّل الاشتراك"\n\n' +
       'الرمز خاص فيك وما يشتغل إلا ويا إيميلك.\nأي استفسار أنا حاضر 🌹\nDesign Wail Elzain';
     $('msg').value = m;
-    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(m);
+    var ph = $('ph').value.replace(/\D/g, '').replace(/^00/, ''); if (ph.length === 8) ph = '968' + ph;
+    $('wa').href = 'https://wa.me/' + ph + '?text=' + encodeURIComponent(m);
     $('ml').href = 'mailto:' + e + '?subject=' + encodeURIComponent('رمز اشتراك منشأتي') + '&body=' + encodeURIComponent(m);
     $('out').classList.remove('hide');
   };

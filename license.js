@@ -8,6 +8,7 @@
 (function () {
   'use strict';
   var OWNER_EMAIL = 'walzainn@gmail.com';
+  var OWNER_WA = '96894705916';                 // رقم واتساب المصمم مع رمز الدولة بدون + أو أصفار
   var TRIAL_MIN = 10;                       // مدة التجربة بالدقائق
   var KEY = 'mnst_lic_v1';
   var P = ['mN', 'sh', '@T', 'i-W', 'aiL', '#El', 'zA', 'in', '-26'];  // جزء من مفتاح توليد الرموز
@@ -91,6 +92,14 @@
     });
   }
 
+  /* ---------- واتساب ---------- */
+  function waText(kind) {
+    return (kind === 'req' ? 'السلام عليكم 👋\nخلصت التجربة وأبغى رمز الاشتراك لتطبيق منشأتي.' : 'السلام عليكم 👋\nسجّلت في تطبيق منشأتي وبديت التجربة المجانية.') +
+      '\n\nالاسم: ' + (S.name || '') + '\nالإيميل: ' + (S.email || '') + '\nالتلفون: ' + (S.phone || '') + '\nالمنشأة: ' + (S.biz || '-');
+  }
+  function waUrl(kind) { return 'https://wa.me/' + OWNER_WA + '?text=' + encodeURIComponent(waText(kind)); }
+  function mailUrl(kind) { return 'mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent(kind === 'req' ? 'طلب رمز اشتراك منشأتي' : 'تسجيل جديد في منشأتي') + '&body=' + encodeURIComponent(waText(kind)); }
+
   /* ---------- الواجهة ---------- */
   var css = '#mnst{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;background:radial-gradient(circle at 50% 20%,#17305a 0,#0a1428 70%);font-family:inherit,system-ui,sans-serif;direction:rtl;overflow-y:auto}' +
     '#mnst .mnbx{width:100%;max-width:420px;background:#fff;color:#14213d;border-radius:22px;padding:22px 20px;box-shadow:0 20px 60px #0008;margin:auto}' +
@@ -100,6 +109,7 @@
     '#mnst input:focus{outline:none;border-color:#c9a227;background:#fff}' +
     '#mnst .mngo{width:100%;margin-top:16px;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:900;font-family:inherit;background:linear-gradient(135deg,#f3c552,#c9971c);color:#1a1300;cursor:pointer}' +
     '#mnst .mnsec{width:100%;margin-top:8px;border:1.5px solid #d5dcea;border-radius:14px;padding:12px;font-size:14.5px;font-weight:700;font-family:inherit;background:#fff;color:#14213d;cursor:pointer;text-decoration:none;display:block;text-align:center;box-sizing:border-box}' +
+    '#mnst .mnwa{width:100%;margin-top:10px;border:0;border-radius:14px;padding:14px;font-size:16px;font-weight:900;font-family:inherit;background:#25d366;color:#fff;cursor:pointer;text-decoration:none;display:block;text-align:center;box-sizing:border-box}' +
     '#mnst .mnerr{color:#c62828;font-size:13px;min-height:18px;margin-top:6px}#mnst .mnerr.mnok{color:#1b7f4b}' +
     '#mnst .mnic{font-size:44px;text-align:center;margin-bottom:6px}#mnst .mnsm{font-size:12px;color:#7a869e;text-align:center;margin-top:12px}' +
     '#mnst .mnsig{direction:ltr;text-align:center;font:italic 900 15px Georgia,serif;color:#c9971c;margin-top:10px;letter-spacing:.06em}' +
@@ -128,14 +138,25 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { er.textContent = 'الإيميل مب صحيح، تأكد منه'; return; }
       if (p.replace(/\D/g, '').length < 7) { er.textContent = 'اكتب رقم تلفون صحيح'; return; }
       S.name = n; S.email = norm(e); S.phone = p; S.biz = b; S.reg = Date.now(); S.used = S.used || 0; save(S);
-      sendToOwner('new');
-      closeOverlay(); startTrial();
+      sendToOwner('new');                    // محاولة إضافية بالإيميل (لو اشتغلت)
+      showSendStep();
     };
+  }
+
+  function showSendStep() {
+    var o = overlay(
+      '<div class="mnic">✅</div><h2>تم تسجيلك يا ' + esc(S.name) + '</h2>' +
+      '<p>آخر خطوة: أرسل بياناتك للمصمم على الواتساب عشان يثبّت تسجيلك، وبعدها تبدا التجربة المجانية مباشرة 🚀</p>' +
+      '<a class="mnwa" id="mnWa" href="' + waUrl('new') + '" target="_blank" rel="noopener">💬 أرسل للمصمم على واتساب</a>' +
+      '<a class="mnsec" id="mnMl" href="' + mailUrl('new') + '">✉️ ما عندي واتساب، أرسل بالإيميل</a>' +
+      '<div class="mnsm">بيفتح لك الواتساب والرسالة جاهزة، بس اضغط إرسال ✔️</div>');
+    function go() { setTimeout(function () { closeOverlay(); startTrial(); }, 400); }
+    o.querySelector('#mnWa').addEventListener('click', go);
+    o.querySelector('#mnMl').addEventListener('click', go);
   }
 
   function showLock(msg) {
     stopTrial();
-    var body = 'السلام عليكم،%0Aأبغى رمز الاشتراك لتطبيق منشأتي.%0Aالاسم: ' + encodeURIComponent(S.name || '') + '%0Aالإيميل: ' + encodeURIComponent(S.email || '') + '%0Aالتلفون: ' + encodeURIComponent(S.phone || '') + '%0Aالمنشأة: ' + encodeURIComponent(S.biz || '');
     var o = overlay(
       '<div class="mnic">🔒</div><h2>لحظة لو سمحت!</h2>' +
       '<p><b>التطبيق محمي بحقوق النشر</b>، وخلصت مدة التجربة المجانية.<br>عشان تكمل استخدامه، تواصل ويا المصمم وبيرسل لك <b>رمز الاشتراك</b> الخاص فيك.</p>' +
@@ -144,8 +165,8 @@
       '<label>رمز الاشتراك</label><input id="mnC" dir="ltr" placeholder="MN-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase;letter-spacing:.08em;font-weight:700">' +
       '<div class="mnerr" id="mnErr"></div>' +
       '<button class="mngo" id="mnAct">فعّل الاشتراك ✅</button>' +
-      '<button class="mnsec" id="mnReq">📩 أرسل طلب الرمز للمصمم</button>' +
-      '<a class="mnsec" href="mailto:' + OWNER_EMAIL + '?subject=' + encodeURIComponent('طلب رمز اشتراك منشأتي') + '&body=' + body + '">✉️ راسل المصمم من إيميلك</a>' +
+      '<a class="mnwa" id="mnReq" href="' + waUrl('req') + '" target="_blank" rel="noopener">💬 اطلب الرمز على واتساب</a>' +
+      '<a class="mnsec" id="mnMl" href="' + mailUrl('req') + '">✉️ راسل المصمم من إيميلك</a>' +
       '<div class="mnsm" dir="ltr">' + OWNER_EMAIL + '</div>');
     o.querySelector('#mnAct').onclick = function () {
       var e = norm(o.querySelector('#mnE').value), c = o.querySelector('#mnC').value, er = o.querySelector('#mnErr');
@@ -155,23 +176,9 @@
         o.querySelector('#mnDone').onclick = closeOverlay;
       } else { er.className = 'mnerr'; er.textContent = 'الرمز مب صحيح، تأكد منه (ومن الإيميل) وجرّب مرة ثانية'; }
     };
-    var mailA = o.querySelector('a.mnsec');
-    o.querySelector('#mnReq').onclick = function () {
-      var btn = this, er = o.querySelector('#mnErr');
-      var e = norm(o.querySelector('#mnE').value);
-      if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { S.email = e; save(S); }
-      if (!S.email) { er.className = 'mnerr'; er.textContent = 'اكتب إيميلك المسجّل أول'; return; }
-      btn.disabled = true; btn.style.opacity = '.6'; btn.textContent = '⏳ جاري إرسال طلبك...';
-      er.className = 'mnerr'; er.textContent = '';
-      sendToOwner('req').then(function (st) {
-        btn.disabled = false; btn.style.opacity = ''; btn.textContent = '📩 أرسل طلب الرمز للمصمم';
-        if (st === 'ok') { er.className = 'mnerr mnok'; er.textContent = '✅ تم إرسال طلبك للمصمم، وبيتواصل وياك قريب إن شاء الله'; alert('✅ تم إرسال طلبك للمصمم\nبيتواصل وياك قريب ويرسل لك رمز الاشتراك'); return; }
-        if (st === 'offline') { er.className = 'mnerr'; er.textContent = '📶 ما في إنترنت الحين، بنرسل طلبك أول ما يرجع الاتصال'; return; }
-        // الإرسال التلقائي ما نجح ← نفتح الإيميل جاهز عشان الطلب يوصل أكيد
-        er.className = 'mnerr'; er.textContent = 'ما قدرنا نرسل تلقائياً، فتحنا لك رسالة جاهزة، بس اضغط إرسال 👇';
-        if (mailA) { mailA.style.borderColor = '#c9971c'; mailA.click(); }
-      });
-    };
+    function upd() { var e = norm(o.querySelector('#mnE').value); if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { S.email = e; save(S); } o.querySelector('#mnReq').href = waUrl('req'); o.querySelector('#mnMl').href = mailUrl('req'); }
+    o.querySelector('#mnE').addEventListener('input', upd);
+    o.querySelector('#mnReq').addEventListener('click', function () { upd(); sendToOwner('req'); var er = o.querySelector('#mnErr'); er.className = 'mnerr mnok'; er.textContent = 'أرسل الرسالة في الواتساب، والمصمم بيرد عليك بالرمز إن شاء الله 🤍'; });
   }
 
   /* ---------- عدّاد التجربة ---------- */
