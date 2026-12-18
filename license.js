@@ -125,7 +125,7 @@
   function showRegister() {
     var o = overlay(
       '<div class="mnic">👋</div><h2>هلا وغلا، حيّاك في منشأتي</h2>' +
-      '<p>قبل لا تبدا، عطنا بياناتك عشان نفعّل لك <b>التجربة المجانية</b> (' + TRIAL_MIN + ' دقايق) وتشوف التطبيق على راحتك.</p>' +
+      '<p>قبل لا تبدا، عطنا بياناتك عشان نفعّل لك <b>التجربة المجانية</b> (' + (TRIAL_MIN === 1 ? 'دقيقة وحدة' : TRIAL_MIN === 2 ? 'دقيقتين' : TRIAL_MIN + ' دقايق') + ') وتشوف التطبيق على راحتك.</p>' +
       '<label>اسمك الكريم</label><input id="mnN" autocomplete="name" placeholder="مثال: سالم البلوشي">' +
       '<label>إيميلك</label><input id="mnE" type="email" dir="ltr" autocomplete="email" placeholder="name@example.com">' +
       '<label>رقم تلفونك</label><input id="mnP" type="tel" dir="ltr" autocomplete="tel" placeholder="9XXXXXXX">' +
