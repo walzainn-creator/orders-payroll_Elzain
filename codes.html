@@ -55,9 +55,13 @@ button,a.b{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;
 <script src="license.js"></script>
 <script>
 (function () {
-  var PIN_HASH = '0a76cd0bccedcd8c299eb973ac526a1df33c9f7e05e4317d132dfb4edafdeca0';
+  var PIN_HASH = 'acdfd4714e8c9266530977533e968f933352b0bf4c24d6eca090544e8b135509';
   var $ = function (i) { return document.getElementById(i); };
-  function open() { $('lock').classList.add('hide'); $('gen').classList.remove('hide'); }
+  var Q = {}; try { location.hash.replace(/^#/, '').split('&').forEach(function (kv) { var i = kv.indexOf('='); if (i > 0) Q[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1)); }); } catch (_) {}
+  function open() {
+    $('lock').classList.add('hide'); $('gen').classList.remove('hide');
+    if (Q.e) { $('em').value = Q.e; $('nm').value = Q.n || ''; $('ph').value = Q.p || ''; $('mk').click(); }
+  }
   try { if (sessionStorage.getItem('mnst_admin') === PIN_HASH) open(); } catch (_) {}
   $('enter').onclick = function () {
     var h = window.MNST_sha($('pin').value.trim());
