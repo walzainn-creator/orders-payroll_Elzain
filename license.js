@@ -67,9 +67,18 @@
       'التاريخ': new Date().toLocaleString('ar-OM'), 'الجهاز': (navigator.userAgent || '').slice(0, 120)
     };
     var pend = function () { try { var q = JSON.parse(localStorage.getItem(KEY + '_q') || '[]'); q.push(data); localStorage.setItem(KEY + '_q', JSON.stringify(q.slice(-5))); } catch (_) {} };
-    if (!navigator.onLine) { pend(); return Promise.resolve(false); }
-    return fetch('https://formsubmit.co/ajax/' + OWNER_EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data) })
-      .then(function (r) { if (!r.ok) throw 0; return true; }).catch(function () { pend(); return false; });
+    if (!navigator.onLine) { pend(); return Promise.resolve('offline'); }
+    var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 15000);
+    return fetch('https://formsubmit.co/ajax/' + OWNER_EMAIL, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }); })
+      .then(function (j) {
+        clearTimeout(to);
+        var okv = j && (j.success === true || j.success === 'true');
+        if (okv) return 'ok';
+        if (j && /activ/i.test(String(j.message || ''))) return 'activate';   // الخدمة تنتظر تفعيل إيميل المصمم
+        return 'fail';
+      })
+      .catch(function () { clearTimeout(to); return 'fail'; });
   }
   function flushQueue() {
     var q; try { q = JSON.parse(localStorage.getItem(KEY + '_q') || '[]'); } catch (_) { q = []; }
@@ -146,10 +155,22 @@
         o.querySelector('#mnDone').onclick = closeOverlay;
       } else { er.className = 'mnerr'; er.textContent = 'الرمز مب صحيح، تأكد منه (ومن الإيميل) وجرّب مرة ثانية'; }
     };
+    var mailA = o.querySelector('a.mnsec');
     o.querySelector('#mnReq').onclick = function () {
-      var er = o.querySelector('#mnErr');
-      if (!S.email) S.email = norm(o.querySelector('#mnE').value);
-      sendToOwner('req').then(function (ok) { er.className = 'mnerr mnok'; er.textContent = ok ? 'تم إرسال طلبك ✅ المصمم بيتواصل وياك قريب إن شاء الله' : 'ما في إنترنت الحين، بنرسل طلبك أول ما يرجع الاتصال'; });
+      var btn = this, er = o.querySelector('#mnErr');
+      var e = norm(o.querySelector('#mnE').value);
+      if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { S.email = e; save(S); }
+      if (!S.email) { er.className = 'mnerr'; er.textContent = 'اكتب إيميلك المسجّل أول'; return; }
+      btn.disabled = true; btn.style.opacity = '.6'; btn.textContent = '⏳ جاري إرسال طلبك...';
+      er.className = 'mnerr'; er.textContent = '';
+      sendToOwner('req').then(function (st) {
+        btn.disabled = false; btn.style.opacity = ''; btn.textContent = '📩 أرسل طلب الرمز للمصمم';
+        if (st === 'ok') { er.className = 'mnerr mnok'; er.textContent = '✅ تم إرسال طلبك للمصمم، وبيتواصل وياك قريب إن شاء الله'; alert('✅ تم إرسال طلبك للمصمم\nبيتواصل وياك قريب ويرسل لك رمز الاشتراك'); return; }
+        if (st === 'offline') { er.className = 'mnerr'; er.textContent = '📶 ما في إنترنت الحين، بنرسل طلبك أول ما يرجع الاتصال'; return; }
+        // الإرسال التلقائي ما نجح ← نفتح الإيميل جاهز عشان الطلب يوصل أكيد
+        er.className = 'mnerr'; er.textContent = 'ما قدرنا نرسل تلقائياً، فتحنا لك رسالة جاهزة، بس اضغط إرسال 👇';
+        if (mailA) { mailA.style.borderColor = '#c9971c'; mailA.click(); }
+      });
     };
   }
 
