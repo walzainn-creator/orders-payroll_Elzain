@@ -1,8 +1,11 @@
-// مدير الطلبات والرواتب — service worker — Design Wail Elzain
-const CACHE = 'ordpay-v2-20261216';
+// منشأتي — service worker — Design Wail Elzain
+// عند نشر نسخة جديدة: غيّر رقم الإصدار هنا وفي version.json وفي APP_VER داخل index.html
+const VER = '3.0';
+const CACHE = 'ordpay-v3-' + VER;
 const LIBC = 'ordpay-lib';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+const ASSETS = ['./', './index.html', './manifest.json', './version.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 const LIB = /^https:\/\/(cdn\.jsdelivr\.net|unpkg\.com)\/(npm\/)?(@zxing\/library)/;
+self.addEventListener('message', e => { if (e.data === 'skipWaiting') self.skipWaiting(); });
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(a => c.add(a).catch(() => null)))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('ordpay-') && k !== CACHE && k !== LIBC).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
@@ -10,7 +13,8 @@ self.addEventListener('fetch', e => {
   const u = new URL(r.url);
   if (LIB.test(r.url)) { e.respondWith(caches.open(LIBC).then(c => c.match(r).then(m => m || fetch(r).then(res => { if (res && (res.ok || res.type === 'opaque')) c.put(r, res.clone()); return res; })))); return; }
   if (u.origin !== location.origin) return;
-  if (r.mode === 'navigate') { e.respondWith(fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put('./index.html', c)); } return res; }).catch(() => caches.match('./index.html').then(m => m || caches.match('./')))); return; }
+  if (u.pathname.endsWith('/version.json') || u.pathname.endsWith('/sw.js')) return; // دائماً من الإنترنت لكشف التحديثات
+  if (r.mode === 'navigate') { e.respondWith(fetch(r, { cache: 'no-cache' }).catch(() => fetch(r)).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put('./index.html', c)); } return res; }).catch(() => caches.match('./index.html').then(m => m || caches.match('./')))); return; }
   e.respondWith(caches.match(r).then(m => { const f = fetch(r).then(res => { if (res && res.ok) { const c = res.clone(); caches.open(CACHE).then(x => x.put(r, c)); } return res; }).catch(() => m); return m || f; }));
 });
 
@@ -36,7 +40,7 @@ async function bgAlerts() {
   if (!due.length) return;
   due.sort((a, b) => a.l - b.l);
   const txt = l => l < 0 ? 'انتهت منذ ' + (-l) + ' يوم' : l === 0 ? 'اليوم' : 'بعد ' + l + ' يوم';
-  await self.registration.showNotification('تنبيهات (' + due.length + ') — ' + (S.company || 'طلبات ورواتب'), { body: due.slice(0, 5).map(a => '• ' + a.title + (a.sub ? ' (' + a.sub + ')' : '') + ': ' + txt(a.l)).join('\n'), icon: 'icon-192.png', badge: 'icon-192.png', tag: 'ordpay-alerts', dir: 'rtl', lang: 'ar', data: { url: './#/alerts' } });
+  await self.registration.showNotification('تنبيهات (' + due.length + ') — ' + (S.company || 'منشأتي'), { body: due.slice(0, 5).map(a => '• ' + a.title + (a.sub ? ' (' + a.sub + ')' : '') + ': ' + txt(a.l)).join('\n'), icon: 'icon-192.png', badge: 'icon-192.png', tag: 'ordpay-alerts', dir: 'rtl', lang: 'ar', data: { url: './#/alerts' } });
 }
 self.addEventListener('periodicsync', e => { if (e.tag === 'ordpay-alerts') e.waitUntil(bgAlerts().catch(() => {})); });
 self.addEventListener('notificationclick', e => {

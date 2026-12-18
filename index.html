@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مدير الطلبات والرواتب</title>
-<meta name="description" content="إدارة طلبات الزبائن والتوصيل والمناديب، والحضور والإجازات والسلف والرواتب، والصندوق والتقارير — تصميم Wail Elzain">
+<title>منشأتي</title>
+<meta name="description" content="منشأتي — إدارة منشأتك في مكان واحد: الطلبات والتوصيل، الموظفون والحضور والرواتب، الصندوق والتقارير — تصميم Wail Elzain">
 <meta name="theme-color" content="#4e1f6d">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="طلبات ورواتب">
+<meta name="apple-mobile-web-app-title" content="منشأتي">
 <meta name="author" content="Wail Elzain">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -585,16 +585,84 @@ body.posmode main{max-width:1500px}
 .dleft{display:block;font-size:11px;color:var(--muted);margin-top:2px}
 .emp-docs tr{cursor:pointer}
 @media(max-width:420px){.al-sum .as b{font-size:18px}}
+/* ===== منشأتي: الأقسام والتعليم والتحديث ===== */
+#splash .logo-img{width:88px;height:88px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.brand .logo-img{width:44px;height:44px;border-radius:12px;flex:none}
+#onb{position:fixed;inset:0;z-index:55;background:linear-gradient(160deg,#4e1f6d,#6a2c91 60%,#8a46b8);display:flex;justify-content:center}
+.onb-box{width:100%;max-width:640px;overflow-y:auto;padding:calc(18px + var(--safe-t)) 16px 0;color:#fff;display:flex;flex-direction:column;-webkit-overflow-scrolling:touch}
+.onb-hd{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.onb-hd img{width:58px;height:58px;border-radius:16px;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.onb-hd h2{font-size:21px;margin:0 0 4px;color:#fff}.onb-hd p{margin:0;opacity:.92;font-size:14px;line-height:1.65}
+.onb-pre{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.onb-pre small{opacity:.85;font-size:12.5px}
+.onb-pre .chk{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.28);color:#fff;font:inherit;font-size:13px}
+.onb-pre .chk .ic{width:15px;height:15px}
+.mod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(min-width:560px){.mod-grid{grid-template-columns:repeat(4,1fr)}}
+.mt{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:16px 6px 12px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink2);font:inherit;cursor:pointer;text-align:center;transition:transform .12s,border-color .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.mt:active{transform:scale(.96)}
+.mt b{font-size:12.5px;line-height:1.35}
+.mt-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--soft);color:var(--muted);transition:background .15s,color .15s}
+.mt-ic .ic{width:24px;height:24px}
+.mt.on{border-color:var(--pri);background:var(--pri-s);color:var(--ink)}
+.mt.on .mt-ic{background:var(--pri);color:#fff}
+.mt-ck{position:absolute;top:6px;inset-inline-end:6px;width:21px;height:21px;border-radius:50%;background:var(--pri);color:#fff;display:none;place-items:center;font-style:normal}
+.mt-ck .ic{width:13px;height:13px;stroke-width:3}
+.mt.on .mt-ck{display:grid}
+.mt-q{position:absolute;top:5px;inset-inline-start:5px;width:24px;height:24px;border-radius:50%;background:var(--soft);border:1px solid var(--line);color:var(--pri);font-size:14px;font-weight:800;display:grid;place-items:center;line-height:1}
+#onb .mt{border-color:transparent;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+#onb .mt.on{border-color:#f5b83d;background:var(--card)}
+#onb .mt.on .mt-ck{background:#e9a21c}
+.onb-hint{font-size:13px;opacity:.88;display:flex;align-items:center;gap:6px;margin:14px 2px}.onb-hint .ic{width:17px;height:17px;flex:none}
+.onb-info{background:var(--card);color:var(--ink);border-radius:16px;padding:12px 14px;margin-top:12px;border-inline-start:5px solid #f5b83d;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.onb-info b{display:flex;align-items:center;gap:6px;font-size:15px}.onb-info b .ic{color:var(--pri)}
+.onb-info p{margin:6px 0 10px;color:var(--ink2);line-height:1.7;font-size:14px}
+.onb-ft{position:sticky;bottom:0;margin:auto -16px 0;padding:22px 16px calc(14px + var(--safe-b));background:linear-gradient(rgba(60,22,86,0),rgba(52,19,75,.96) 35%);display:flex;align-items:center;gap:8px}
+.onb-ft span{flex:1;font-size:14px;opacity:.95}
+.onb-ft #onbGo{min-width:140px;background:#f5b83d;color:#2b1240;font-size:16px;font-weight:800;padding:12px 20px;border-radius:14px}
+.onb-ft #onbGo[disabled]{opacity:.5}
+.onb-ft #onbX{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.25)}
+/* الشروحات */
+.gd-hd{display:flex;gap:10px;align-items:flex-start;background:var(--pri-s);border-radius:14px;padding:12px;margin-bottom:14px}
+.gd-hd>.ic{width:28px;height:28px;flex:none;color:var(--pri)}
+.gd-hd p{margin:0;line-height:1.75;color:var(--ink)}
+.gd-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:gs}
+.gd-steps li{counter-increment:gs;position:relative;padding-inline-start:42px;line-height:1.8;font-size:14.5px;color:var(--ink2);min-height:30px}
+.gd-steps li::before{content:counter(gs);position:absolute;inset-inline-start:0;top:0;width:29px;height:29px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;display:grid;place-items:center;font-size:14px}
+.gd-steps li:not(:last-child)::after{content:'';position:absolute;inset-inline-start:13.5px;top:32px;bottom:-12px;width:2px;background:var(--line)}
+.gd-steps b{color:var(--ink)}
+.gd-tip{display:flex;gap:8px;background:var(--amber-s);color:var(--amber);border-radius:12px;padding:10px 12px;margin-top:16px;font-size:13.5px;line-height:1.7}
+.gd-tip>.ic{flex:none;width:19px;height:19px;margin-top:3px}.gd-tip p{margin:0}
+.gtip{display:flex;align-items:center;gap:8px;background:var(--pri-s);border:1px dashed var(--pri);border-radius:14px;padding:7px 8px 7px 6px;margin-bottom:12px;font-size:13.5px;color:var(--ink);line-height:1.5}
+.gtip>.ic{color:var(--pri);flex:none;width:22px;height:22px}.gtip span{flex:1}
+.gtip .btn{flex:none}.gtip .icon-btn{width:30px;height:30px;flex:none}
+.gd-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:16px}
+@media(min-width:520px){.gd-grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:900px){.gd-grid{grid-template-columns:repeat(3,1fr)}}
+.gd-card{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;cursor:pointer;text-align:start;font:inherit;color:var(--ink);box-shadow:var(--sh)}
+.gd-card .mt-ic{width:40px;height:40px;flex:none;background:var(--pri-s);color:var(--pri)}
+.gd-card b{font-size:14px;display:block}.gd-card small{color:var(--muted);font-size:12px;display:block;line-height:1.5;margin-top:2px}
+.gd-grid.off .gd-card{opacity:.72;box-shadow:none}
+.gd-start .gd-hd{margin-bottom:10px}
+.sec-t{font-size:15px;margin:6px 2px 8px;color:var(--ink2)}.sec-t small{color:var(--muted);font-weight:400;font-size:12.5px}
+.mod-grid.sm{margin-top:4px}.mod-grid.sm .mt{padding:12px 4px 9px}.mod-grid.sm .mt-ic{width:40px;height:40px}
+.mods-off{margin-top:14px}.mods-off b{font-size:13px;color:var(--ink2)}.mods-off .chk{text-decoration:none;color:var(--ink2)}.mods-off .chk .ic{width:15px;height:15px}
+#modsCard .ver{display:flex;align-items:center;gap:6px;margin:12px 0 0}#modsCard .ver .ic{width:15px;height:15px}
+.upd-bar{position:fixed;top:calc(var(--top) + var(--safe-t) + 8px);left:50%;transform:translateX(-50%);z-index:95;display:flex;align-items:center;gap:8px;background:#1f2937;color:#fff;border-radius:14px;padding:8px 8px 8px 12px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:13.5px;white-space:nowrap}
+.upd-bar .ic{width:18px;height:18px;color:#f5b83d}
+.upd-bar .btn{background:#f5b83d;color:#2b1240}
+#bottom.n2{grid-template-columns:repeat(2,1fr)}#bottom.n3{grid-template-columns:repeat(3,1fr)}#bottom.n4{grid-template-columns:repeat(4,1fr)}
 </style>
 </head>
 <body>
-<div id="splash"><div class="logo">OP<i>طلبات</i></div><b>مدير الطلبات والرواتب</b><div class="spin"></div><small id="stage"></small><small dir="ltr">Design Wail Elzain</small></div>
+<div id="splash"><img class="logo-img" src="icon-192.png" alt=""><b>منشأتي</b><div class="spin"></div><small id="stage"></small><small dir="ltr">Design Wail Elzain</small></div>
 <aside id="side"></aside>
 <div id="backdrop"></div>
 <header class="top">
   <button class="icon-btn" id="menuBtn" aria-label="القائمة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-  <h1 id="title">طلبات ورواتب</h1>
+  <h1 id="title">منشأتي</h1>
   <button class="icon-btn sync" id="syncBtn" aria-label="المزامنة" hidden></button>
+  <button class="icon-btn" id="helpBtn" aria-label="شرح هذه الصفحة"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 014.9.6c0 1.7-2.5 2.1-2.5 3.7"/><path d="M12 16.8h.01"/></svg></button>
   <button class="icon-btn" id="searchBtn" aria-label="بحث"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></button>
   <button class="icon-btn soft" id="addBtn" aria-label="إضافة سريعة" style="color:var(--pri)"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 </header>
@@ -610,7 +678,7 @@ body.posmode main{max-width:1500px}
 
 <script>
 'use strict';
-/* مدير الطلبات والرواتب — تصميم Wail Elzain */
+/* منشأتي (سابقاً: مدير الطلبات والرواتب) — تصميم Wail Elzain */
 (() => {
 const APP_KEY = 'ordpay';
 const DB_NAME = 'ordpay_db', DB_VER = 2, LEGACY_DB = 'ordpay_db';
@@ -2578,7 +2646,7 @@ const NAV = [
   ['الزبائن', [['customers', 'users', 'العملاء'], ['items', 'box', 'المنتجات وقائمة الأسعار'], ['categories', 'tag', 'التصنيفات']]],
   ['الموظفون', [['employees', 'id', 'الموظفون والمناديب'], ['hr/att', 'clock', 'الحضور والانصراف'], ['hr/leave', 'leave', 'الإجازات'], ['hr/adv', 'cash', 'السلف', 'expenses'], ['hr/pay', 'wallet', 'الرواتب', 'payroll'], ['tasks', 'task', 'المهام']]],
   ['الصندوق', [['finance', 'coin', 'الصندوق والمصروفات', 'expenses'], ['expenses', 'wallet', 'المصروفات', 'expenses'], ['incomes', 'download', 'الإيرادات الأخرى', 'expenses'], ['report/cash', 'receipt', 'حركة الصندوق', 'cash']]],
-  ['النظام', [['users', 'lock', 'المستخدمون والصلاحيات', 'users'], ['settings', 'gear', 'الإعدادات والنسخ الاحتياطي', 'settings']]],
+  ['النظام', [['help', 'book', 'دليل الاستخدام'], ['users', 'lock', 'المستخدمون والصلاحيات', 'users'], ['settings', 'gear', 'الإعدادات والأقسام', 'settings']]],
 ];
 const BOTTOM = [['dash', 'home', 'الرئيسية'], ['orders', 'bike', 'الطلبات'], ['ordnew', 'plus', 'طلب جديد'], ['hr', 'clock', 'الموظفون'], ['alerts', 'bell', 'التنبيهات']];
 const VIEWS = {
@@ -2592,6 +2660,321 @@ const VIEWS = {
   alerts: alertsView, orders: ordersView, order: orderView, ordnew: () => orderEditView(), ordedit: id => orderEditView(id),
 };
 VIEWS.dash = opDash;
+
+/* ---------- الأقسام (اختيار ما يظهر للمستخدم) ونظام التعليم — منشأتي ---------- */
+const APP_NAME = 'منشأتي', APP_VER = '3.0';
+Object.assign(ICONS, {
+  help: '<circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 014.9.6c0 1.7-2.5 2.1-2.5 3.7"/><path d="M12 16.8h.01"/>',
+  grid: '<rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/>',
+  book: '<path d="M5 4.5A1.5 1.5 0 016.5 3H19v15H6.5A1.5 1.5 0 005 19.5z"/><path d="M5 19.5A1.5 1.5 0 006.5 21H19"/><path d="M9 7.5h6M9 11h4"/>',
+  bulb: '<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0012 3z"/>',
+});
+/* k: مفتاح القسم، r: صفحاته، p: الصلاحية المطلوبة (في الوضع السحابي) */
+const MODS = [
+  { k: 'orders', t: 'الطلبات والتوصيل', i: 'bike', r: ['orders', 'ordnew'], d: 'تسجيل طلبات الزبائن، تعيين المندوب، متابعة الطلب حتى التسليم وتحصيل المبلغ.' },
+  { k: 'customers', t: 'العملاء', i: 'users', r: ['customers'], d: 'دفتر أسماء الزبائن وأرقامهم وعناوينهم وما عليهم من مبالغ.' },
+  { k: 'items', t: 'المنتجات والأسعار', i: 'box', r: ['items', 'categories'], d: 'قائمة منتجاتك أو خدماتك وأسعارها وتصنيفاتها، لاختيارها بسرعة في الطلب.' },
+  { k: 'employees', t: 'الموظفون والمناديب', i: 'id', r: ['employees'], d: 'بيانات العمال: الوظيفة والراتب وتواريخ انتهاء الإقامة والجواز والرخصة.' },
+  { k: 'att', t: 'الحضور والانصراف', i: 'clock', r: ['hr/att'], d: 'تسجيل حضور الموظفين وغيابهم وتأخرهم يومياً بضغطة واحدة.' },
+  { k: 'leave', t: 'الإجازات', i: 'leave', r: ['hr/leave'], d: 'تسجيل إجازات الموظفين بأنواعها والموافقة عليها أو رفضها.' },
+  { k: 'adv', t: 'السلف', i: 'cash', r: ['hr/adv'], d: 'سلف الموظفين، وتُستقطع من الراتب تلقائياً عند الصرف.' },
+  { k: 'pay', t: 'الرواتب', i: 'wallet', r: ['hr/pay'], p: 'payroll', d: 'حساب الرواتب الشهرية وصرفها وطباعة كشف الراتب للتوقيع.' },
+  { k: 'cash', t: 'الصندوق والمصروفات', i: 'coin', r: ['finance', 'expenses', 'incomes', 'report/cash'], p: 'expenses', d: 'رصيد الصندوق، المصروفات والإيرادات الأخرى، والميزانية الشهرية.' },
+  { k: 'alerts', t: 'الوثائق والتنبيهات', i: 'bell', r: ['alerts'], d: 'تنبيه قبل انتهاء الإقامات والجوازات ووثائق المنشأة، وقبل موعد الرواتب.' },
+  { k: 'tasks', t: 'المهام', i: 'task', r: ['tasks'], d: 'توزيع المهام على الموظفين ومتابعة إنجازها ومواعيد تسليمها.' },
+  { k: 'reports', t: 'التقارير والرسوم', i: 'pie', r: ['analytics'], p: 'reports', d: 'رسوم بيانية للمبيعات والأرباح وأكثر المنتجات مبيعاً وأداء المناديب.' },
+];
+const MODM = Object.fromEntries(MODS.map(m => [m.k, m]));
+const ROUTE_MOD = {}; MODS.forEach(m => m.r.forEach(r => ROUTE_MOD[r] = m.k));
+Object.assign(ROUTE_MOD, { order: 'orders', ordedit: 'orders', item: 'items' });
+const PRESETS = [
+  ['مطعم / توصيل', 'bike', ['orders', 'customers', 'items', 'cash', 'reports']],
+  ['شؤون الموظفين', 'id', ['employees', 'att', 'leave', 'adv', 'pay', 'alerts']],
+  ['محل ومبيعات', 'store', ['orders', 'customers', 'items', 'cash', 'reports', 'tasks']],
+  ['كل الأقسام', 'grid', MODS.map(m => m.k)],
+];
+const mods = () => Array.isArray(SET.mods) ? SET.mods.filter(k => MODM[k]) : MODS.map(m => m.k);
+const modOn = k => !k || mods().includes(k);
+const routeOn = r => modOn(ROUTE_MOD[r]);
+const hasAnyData = () => D.orders.size + D.employees.size + D.items.size + D.customers.size > 0;
+let CUR_KEY = 'dash', CUR_GK = 'dash';
+
+async function saveMods(list) {
+  await commit([{ s: 'meta', put: { ...SET, id: 'settings', mods: list } }]);
+  buildShell(); try { updBadge(); } catch (_) {}
+}
+function bottomItems() {
+  const hrT = ['att', 'leave', 'adv', 'pay'].filter(k => modOn(k) && can(MODM[k].p));
+  const cand = [
+    ['orders', 'bike', 'الطلبات', '', 'orders'], ['ordnew', 'plus', 'طلب جديد', '', 'orders'],
+    ...(hrT.length ? [['hr', 'clock', 'الموظفون', 'hr/' + hrT[0], '']] : [['employees', 'id', 'الموظفون', '', 'employees']]),
+    ['alerts', 'bell', 'التنبيهات', '', 'alerts'], ['finance', 'coin', 'الصندوق', '', 'cash', 'expenses'], ['tasks', 'task', 'المهام', '', 'tasks'],
+    ['customers', 'users', 'العملاء', '', 'customers'], ['items', 'box', 'المنتجات', '', 'items'], ['analytics', 'pie', 'التقارير', '', 'reports', 'reports'],
+  ].filter(x => modOn(x[4]) && can(x[5]));
+  const out = [['dash', 'home', 'الرئيسية'], ...cand.slice(0, 4)];
+  if (out.length < 5) out.push(['__more', 'menu', 'القائمة']);
+  return out;
+}
+function modTile(m, on, sm) {
+  return `<button type="button" class="mt ${on ? 'on' : ''}" data-m="${m.k}"><span class="mt-q" data-q="${m.k}" role="button" aria-label="ما هذا؟">؟</span><i class="mt-ck">${ic('check')}</i><span class="mt-ic">${ic(m.i)}</span><b>${m.t}</b></button>`;
+}
+
+/* ---------- شاشة الاختيار (أول تشغيل، ومن الإعدادات) ---------- */
+function showOnboarding(first) {
+  $('#onb')?.remove();
+  const sel = new Set(Array.isArray(SET.mods) ? mods() : (hasAnyData() ? MODS.map(m => m.k) : []));
+  let info = '';
+  const el = document.createElement('div'); el.id = 'onb'; document.body.appendChild(el);
+  document.body.classList.add('noscroll');
+  const draw = () => {
+    const st = $('.onb-box', el)?.scrollTop || 0;
+    const m = MODM[info];
+    el.innerHTML = `<div class="onb-box">
+      <div class="onb-hd"><img src="icon-192.png" alt=""><div><h2>${first ? 'أهلاً بك في ' + APP_NAME + ' 👋' : 'اختر أقسامك'}</h2><p>اختر بالأيقونات ما تحتاجه فقط في عملك — هي وحدها ستظهر لك. والباقي يبقى محفوظاً في الإعدادات إن احتجته لاحقاً.</p></div></div>
+      <div class="onb-pre"><small>اختيار سريع:</small>${PRESETS.map((p, i) => `<button type="button" class="chk" data-pre="${i}">${ic(p[1])} ${p[0]}</button>`).join('')}</div>
+      <div class="mod-grid">${MODS.map(x => modTile(x, sel.has(x.k))).join('')}</div>
+      ${m ? `<div class="onb-info"><b>${ic(m.i)} ${m.t}</b><p>${m.d}</p><div class="row-end"><button type="button" class="btn ghost sm" data-full="${m.k}">${ic('book')} الشرح خطوة بخطوة</button><button type="button" class="btn pri sm" data-tg="${m.k}">${sel.has(m.k) ? 'إزالة' : 'اختيار'}</button></div></div>` : `<p class="onb-hint">${ic('help')} لا تعرف ماذا يفعل قسم ما؟ اضغط علامة ؟ في زاوية الأيقونة.</p>`}
+      <div class="onb-ft"><span>${sel.size ? `اخترت <b>${sel.size}</b> من ${MODS.length}` : 'لم تختر أي قسم بعد'}</span>${first ? '' : `<button type="button" class="btn ghost" id="onbX">إلغاء</button>`}<button type="button" class="btn" id="onbGo" ${sel.size ? '' : 'disabled'}>${first ? 'ابدأ الآن' : 'حفظ'}</button></div>
+    </div>`;
+    $('.onb-box', el).scrollTop = st;
+  };
+  const close = () => { el.remove(); if (!$('#modal').classList.contains('open')) document.body.classList.remove('noscroll'); };
+  el.onclick = async e => {
+    const q = e.target.closest('[data-q]'); if (q) { info = info === q.dataset.q ? '' : q.dataset.q; draw(); if (info) $('.onb-info', el)?.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); return; }
+    const f = e.target.closest('[data-full]'); if (f) return showGuide(f.dataset.full, { noGo: true });
+    const tg = e.target.closest('[data-tg]'); if (tg) { const k = tg.dataset.tg; sel.has(k) ? sel.delete(k) : sel.add(k); return draw(); }
+    const pr = e.target.closest('[data-pre]'); if (pr) { sel.clear(); PRESETS[+pr.dataset.pre][2].forEach(k => sel.add(k)); info = ''; return draw(); }
+    const t = e.target.closest('[data-m]'); if (t) { const k = t.dataset.m; sel.has(k) ? sel.delete(k) : sel.add(k); info = k; return draw(); }
+    if (e.target.closest('#onbX')) return close();
+    if (e.target.closest('#onbGo')) {
+      if (!sel.size) return toast('اختر قسماً واحداً على الأقل', 'err');
+      try { await saveMods(MODS.map(x => x.k).filter(k => sel.has(k))); } catch (x) { return toast(x.message, 'err'); }
+      close();
+      if (first) { go('dash'); setTimeout(() => showGuide('start'), 350); }
+      else { toast('تم حفظ الأقسام'); refresh(); }
+    }
+  };
+  draw();
+}
+
+/* ---------- الشروحات ---------- */
+const GUIDES = {
+  dash: { t: 'الرئيسية', i: 'home', intro: 'الصفحة الرئيسية تلخّص لك يومك في نظرة واحدة، وتعرض فقط الأقسام التي اخترتها.', steps: [
+    'في الأعلى اسم منشأتك وتاريخ اليوم، و<b>رصيد الصندوق</b> إن كان قسم الصندوق ظاهراً.',
+    'الأيقونات الكبيرة <b>اختصارات</b> لأقسامك — اضغط أي واحدة للانتقال إليها.',
+    'البطاقات الرقمية تعرض أهم الأرقام: طلبات اليوم، غير المحصّل، الحضور، الرواتب… حسب أقسامك.',
+    'زر <b>(+)</b> أعلى الشاشة للإضافة السريعة من أي مكان: طلب، عميل، موظف، مصروف…',
+    'زر <b>(؟)</b> أعلى الشاشة يشرح لك الصفحة التي أنت فيها في أي وقت.',
+    'زر القائمة <b>(☰)</b> يعرض كل أقسامك، ومنه تصل إلى الإعدادات ودليل الاستخدام.'],
+    tips: ['بياناتك محفوظة على هذا الجهاز فقط — خذ نسخة احتياطية أسبوعياً من الإعدادات.'] },
+  orders: { t: 'الطلبات والتوصيل', i: 'bike', intro: 'سجّل طلبات الزبائن وتابع كل طلب من لحظة تسجيله حتى يصل للزبون ويُدفع ثمنه.', steps: [
+    'اضغط <b>«طلب جديد»</b>، واكتب اسم العميل أو رقم هاتفه — إن كان مسجلاً يظهر لك لتختاره.',
+    'أضف الأصناف من قائمة المنتجات، وحدد الكمية والسعر.',
+    'اختر <b>المنطقة</b> فتُضاف رسوم التوصيل تلقائياً (المناطق ورسومها تُكتب مرة واحدة في الإعدادات). أضف الخصم أو المبلغ المدفوع إن وُجد.',
+    'احفظ الطلب، ثم من صفحة الطلب <b>عيّن المندوب</b>.',
+    'غيّر <b>حالة الطلب</b> بالتسلسل: جديد ← قيد التجهيز ← جاهز ← مع المندوب ← تم التسليم.',
+    'عند استلام المبلغ اضغط <b>«تسجيل دفعة»</b>. أي مبلغ متبقٍ يظهر في «غير المحصّل» بالرئيسية.',
+    'من صفحة الطلب يمكنك <b>طباعة الإيصال</b> أو مراسلة العميل عبر <b>واتساب</b>.'],
+    tips: ['تبويبات «النشطة / الكل» وفلتر التاريخ والمندوب تساعدك في البحث، ويمكن تصدير الطلبات إلى ملف Excel (CSV).'] },
+  customers: { t: 'العملاء', i: 'users', intro: 'دفتر زبائنك: الاسم والهاتف والعنوان والمنطقة، وما عليهم من مبالغ.', steps: [
+    'اضغط <b>(+)</b> ثم «عميل»، واكتب الاسم ورقم الهاتف والعنوان والمنطقة.',
+    'إن كان على العميل مبلغ سابق اكتبه في <b>الرصيد الافتتاحي</b>.',
+    'اضغط على اسم العميل لعرض طلباته ورصيده.',
+    'عند تسجيل طلب جديد اكتب أول حروف الاسم أو الرقم وسيظهر العميل لتختاره.'],
+    tips: ['لا يمكن حذف عميل لديه طلبات — حفاظاً على سجل الحسابات.'] },
+  items: { t: 'المنتجات والأسعار', i: 'box', intro: 'قائمة ما تبيعه (منتجات أو خدمات) بأسعارها، لتختارها بسرعة عند تسجيل الطلب.', steps: [
+    'اضغط <b>(+)</b> ثم «منتج»، واكتب الاسم و<b>سعر البيع</b>.',
+    'اكتب <b>التكلفة</b> إن أردت أن يحسب لك التطبيق الربح (اختياري).',
+    'ضع كل منتج في <b>تصنيف</b> (مثل: مشروبات، وجبات، حلويات) ليسهل البحث.',
+    'المنتجات تظهر تلقائياً عند إضافة الأصناف في أي طلب.'],
+    tips: ['الكود يُكتب تلقائياً إن تركته فارغاً.'] },
+  employees: { t: 'الموظفون والمناديب', i: 'id', intro: 'ملف لكل عامل: بياناته وراتبه ووثائقه، وهو الأساس للحضور والإجازات والرواتب.', steps: [
+    'اضغط <b>(+)</b> ثم «موظف / مندوب»، واكتب الاسم والوظيفة و<b>الراتب الشهري</b>.',
+    'إن كان مندوب توصيل اختر <b>«نعم — يظهر في قائمة المناديب»</b> ليظهر عند تعيين الطلبات.',
+    'أدخل تواريخ انتهاء <b>الإقامة والجواز ورخصة القيادة والبطاقة الصحية</b> ليُنبهك التطبيق قبل انتهائها.',
+    'عند ترك العامل للعمل غيّر حالته إلى <b>«منتهي الخدمة»</b> بدل حذفه، ليبقى سجله محفوظاً.'] },
+  att: { t: 'الحضور والانصراف', i: 'clock', intro: 'سجّل حضور موظفيك يومياً في ثوانٍ.', steps: [
+    'افتح «الحضور والانصراف» — يظهر <b>تاريخ اليوم</b> تلقائياً.',
+    'بجانب كل موظف اضغط: <b>حاضر / متأخر / غائب / إجازة</b>.',
+    'زرّا <b>«دخول» و«خروج»</b> يسجلان الوقت الحالي.',
+    '<b>«تحضير الجميع»</b> يسجّل كل من لم يُسجَّل بعد كحاضر بضغطة واحدة.',
+    '<b>«ملخص الشهر»</b> يعرض أيام الحضور والغياب والتأخر لكل موظف.'],
+    tips: ['من الإعدادات حدّد الساعة التي يُعتبر بعدها الموظف متأخراً، ويمكنك تفعيل خصم أيام الغياب من الراتب تلقائياً.'] },
+  leave: { t: 'الإجازات', i: 'leave', intro: 'سجّل إجازات الموظفين وتابع الموافقة عليها.', steps: [
+    'اضغط <b>«إجازة جديدة»</b>، واختر الموظف ونوع الإجازة: سنوية، مرضية، طارئة، أو بدون راتب.',
+    'حدد التاريخ <b>من … إلى</b>، فيحسب التطبيق عدد الأيام.',
+    'تبقى الإجازة <b>«بانتظار الموافقة»</b> حتى تضغط موافقة أو رفض.',
+    'الموظف في إجازة يظهر بذلك في صفحة الحضور والرئيسية.'],
+    tips: ['أيام الإجازة «بدون راتب» تُخصم من الراتب تلقائياً عند الصرف.'] },
+  adv: { t: 'السلف', i: 'cash', intro: 'سلّف الموظف مبلغاً، وسيُخصم من راتبه تلقائياً.', steps: [
+    'اضغط <b>(+)</b> ثم «سلفة موظف» — أو من تبويب السلف.',
+    'اختر الموظف واكتب المبلغ وطريقة الدفع.',
+    'تُسجَّل السلفة كمصروف خارج من الصندوق.',
+    'عند صرف الراتب <b>تُستقطع السلف غير المستقطعة</b> من الصافي تلقائياً.'] },
+  pay: { t: 'الرواتب', i: 'wallet', intro: 'احسب واصرف رواتب الشهر لكل موظف بدقة.', steps: [
+    'افتح «الرواتب» واختر <b>الشهر</b>.',
+    'لكل موظف يظهر: الأساسي + الإضافي/المكافأة − الخصومات − السلف − الغياب = <b>الصافي</b>.',
+    'عدّل الإضافي أو الخصومات إن لزم، ثم اضغط <b>«صرف»</b> — أو <b>«صرف الكل»</b> دفعة واحدة.',
+    'الراتب المصروف يُسجَّل في المصروفات تلقائياً.',
+    'اطبع <b>كشف الراتب</b> لكل موظف أو كشف الرواتب كاملاً للتوقيع.'],
+    tips: ['صرفت بالخطأ؟ استخدم «إلغاء الصرف». ويمكنك تحديد يوم صرف الرواتب في التنبيهات ليُذكّرك التطبيق قبله.'] },
+  cash: { t: 'الصندوق والمصروفات', i: 'coin', intro: 'اعرف كم في صندوقك الآن، وأين ذهب كل ريال.', steps: [
+    'صفحة <b>الصندوق</b> تعرض الرصيد الآن: المقبوض من الطلبات والإيرادات ناقص المصروفات والرواتب والسلف.',
+    'سجّل أي مصروف من <b>(+)</b> ← «مصروف»: البند والمبلغ وطريقة الدفع.',
+    'أي دخل غير الطلبات سجّله من <b>(+)</b> ← «إيراد آخر».',
+    'حدّد <b>المصروفات الثابتة الشهرية</b> (إيجار، كهرباء…) ثم سجّلها كل شهر بضغطة واحدة.',
+    'ضع <b>ميزانية شهرية</b> لكل بند لينبهك التطبيق إذا تجاوزتها.',
+    '<b>«حركة الصندوق»</b> كشف تفصيلي لكل داخل وخارج.'],
+    tips: ['اكتب الرصيد الافتتاحي للصندوق مرة واحدة من الإعدادات.'] },
+  alerts: { t: 'الوثائق والتنبيهات', i: 'bell', intro: 'لن يفوتك موعد بعد اليوم: التطبيق يراقب تواريخ الانتهاء وينبهك قبلها.', steps: [
+    'يجمع التطبيق تلقائياً تواريخ انتهاء <b>إقامات وجوازات ورخص وبطاقات</b> الموظفين.',
+    'أضف <b>وثائق المنشأة</b> (سجل تجاري، عقد إيجار، رخصة بلدية…) مع تاريخ الانتهاء وصورة إن أردت.',
+    'الألوان: <b>أحمر</b> منتهية أو عاجلة، <b>برتقالي</b> قريبة، <b>أخضر</b> سليمة.',
+    'حدّد قبل كم يوم تريد التنبيه، ويوم صرف الرواتب.',
+    'اضغط <b>«تفعيل الإشعارات»</b> ليصلك التنبيه على الهاتف.'],
+    tips: ['عدد التنبيهات يظهر على أيقونة الجرس في الأسفل.'] },
+  tasks: { t: 'المهام', i: 'task', intro: 'وزّع الأعمال على موظفيك وتابع من أنجز ومن تأخر.', steps: [
+    'اضغط <b>(+)</b> ثم «مهمة»، واكتب العنوان وأسندها لموظف وحدد <b>موعد التسليم</b>.',
+    'حرّك المهمة بين الحالات: جديدة ← قيد التنفيذ ← مكتملة.',
+    'اعرض المهام <b>كقائمة أو كلوحة</b> أعمدة، وفلترها حسب الموظف.',
+    'المهام المتأخرة تظهر بشكل مميز لتنتبه لها.'] },
+  reports: { t: 'التقارير والرسوم', i: 'pie', intro: 'أرقامك على شكل رسوم بيانية واضحة تساعدك على القرار.', steps: [
+    'اختر الفترة: <b>اليوم، آخر 7 أيام، هذا الشهر، السنة</b>.',
+    'شاهد عدد الطلبات والمبيعات على رسم بياني يومي أو شهري.',
+    'اعرف <b>أكثر المنتجات مبيعاً</b> والمبيعات حسب المنطقة.',
+    'تابع <b>أداء كل مندوب</b>: عدد الطلبات والتسليم والمبالغ المحصّلة.',
+    'اعرف <b>صافي الربح</b> بعد المصروفات والرواتب.'] },
+  settings: { t: 'الإعدادات', i: 'gear', intro: 'هنا تضبط التطبيق على مقاس منشأتك — وتختار الأقسام الظاهرة.', steps: [
+    '<b>أقسام التطبيق:</b> اضغط أي أيقونة لإظهارها أو إخفائها. المخفي لا تُحذف بياناته، ويمكنك فتحه من هنا متى احتجته.',
+    '<b>بيانات المنشأة:</b> الاسم والهاتف والعنوان — تظهر في الإيصالات والفواتير.',
+    '<b>الطلبات والتوصيل:</b> مناطق التوصيل ورسوم كل منطقة.',
+    '<b>المالية والطباعة:</b> العملة، مقاس الطابعة، ساعة التأخير، خصم الغياب.',
+    '<b>قفل التطبيق:</b> رمز سري يُطلب عند الفتح.',
+    '<b>النسخ الاحتياطي:</b> احفظ نسخة من بياناتك بانتظام، واسترجعها عند تغيير الجهاز.'],
+    tips: ['لا تنسَ الضغط على «حفظ الإعدادات» بعد أي تعديل في الحقول.'] },
+};
+function startGuide() {
+  const s = ['افتح <b>الإعدادات</b> واكتب اسم منشأتك والعملة.'];
+  if (modOn('orders')) s.push('في الإعدادات أيضاً اكتب <b>مناطق التوصيل ورسومها</b>.');
+  if (modOn('items')) s.push('أضف <b>منتجاتك وأسعارها</b> من قسم المنتجات.');
+  if (modOn('customers')) s.push('أضف <b>عملاءك</b> الدائمين (أو سيُضافون مع أول طلب).');
+  if (['employees', 'att', 'leave', 'adv', 'pay', 'alerts'].some(modOn)) s.push('أضف <b>الموظفين</b> ورواتبهم وتواريخ وثائقهم.');
+  if (modOn('orders')) s.push('سجّل <b>أول طلب</b> من زر «طلب جديد» وتابعه حتى التسليم.');
+  if (modOn('att')) s.push('سجّل <b>حضور اليوم</b> من «الحضور والانصراف».');
+  if (modOn('cash')) s.push('سجّل مصروفاتك أولاً بأول ليبقى <b>رصيد الصندوق</b> صحيحاً.');
+  s.push('خذ <b>نسخة احتياطية</b> أسبوعياً من الإعدادات — بياناتك على جهازك فقط.');
+  return { t: 'ابدأ من هنا', i: 'bulb', go: 'settings', intro: 'خطوات بسيطة لتجهيز التطبيق لأول مرة. في أي صفحة اضغط <b>(؟)</b> أعلى الشاشة لترى شرحها.', steps: s,
+    tips: ['تريد تغيير الأقسام لاحقاً؟ من الإعدادات ← أقسام التطبيق.'] };
+}
+const SEEN_KEY = APP_KEY + '_gseen';
+const seenList = () => { try { return JSON.parse(localStorage.getItem(SEEN_KEY) || '[]'); } catch (_) { return []; } };
+const isSeen = k => seenList().includes(k);
+function markSeen(k) { try { const s = seenList(); if (!s.includes(k)) { s.push(k); localStorage.setItem(SEEN_KEY, JSON.stringify(s)); } } catch (_) {} $$('.gtip').forEach(x => { if (x.dataset.k === k) x.remove(); }); }
+function showGuide(k, opt = {}) {
+  const g = k === 'start' ? startGuide() : GUIDES[k];
+  if (!g) return go('help');
+  markSeen(k);
+  const m = MODM[k];
+  const target = g.go || (m ? m.r[0] : k === 'dash' ? 'dash' : '');
+  const showGo = !opt.noGo && target && target !== CUR_KEY && !(m && m.p && !can(m.p));
+  const sh = modal('شرح: ' + g.t, `<div class="gd-hd">${ic(g.i)}<p>${g.intro}</p></div>
+    <ol class="gd-steps">${g.steps.map(s => `<li>${s}</li>`).join('')}</ol>
+    ${g.tips ? `<div class="gd-tip">${ic('bulb')}<div>${g.tips.map(t => `<p>${t}</p>`).join('')}</div></div>` : ''}
+    <div class="sheet-actions">${m && !modOn(k) && !$('#onb') ? `<button class="btn ghost" id="gdOn">${ic('plus')} إظهار القسم</button>` : ''}<span class="sp"></span><button class="btn ghost" data-close>فهمت</button>${showGo ? `<button class="btn pri" id="gdGo">${k === 'start' ? 'افتح الإعدادات' : 'جرّبه الآن'}</button>` : ''}</div>`, 'gd-sheet');
+  const gb = $('#gdGo', sh); if (gb) gb.onclick = () => { closeModal(); go(target); };
+  const ob = $('#gdOn', sh); if (ob) ob.onclick = async () => { try { await saveMods([...mods(), k]); } catch (x) { return toast(x.message, 'err'); } closeModal(); toast('أصبح القسم ظاهراً'); refresh(); };
+}
+
+/* ---------- دليل الاستخدام (صفحة) ---------- */
+function helpView() {
+  const on = MODS.filter(m => modOn(m.k)), off = MODS.filter(m => !modOn(m.k));
+  const card = m => `<button class="gd-card" data-g="${m.k}"><span class="mt-ic">${ic(m.i)}</span><span><b>${m.t}</b><small>${m.d}</small></span></button>`;
+  return {
+    title: 'دليل الاستخدام',
+    html: `<div class="page-head"><h2>${ic('book')} دليل الاستخدام</h2></div>
+      <div class="card gd-start"><div class="gd-hd">${ic('bulb')}<p>اختر أي قسم لتقرأ شرحه خطوة بخطوة. وفي أي صفحة اضغط زر <b>(؟)</b> أعلى الشاشة ليظهر لك شرحها مباشرة.</p></div>
+        <div class="qa-row"><button class="btn pri sm" data-g="start">${ic('bulb')} ابدأ من هنا</button><button class="btn ghost sm" data-g="dash">${ic('home')} الرئيسية</button><button class="btn ghost sm" data-g="settings">${ic('gear')} الإعدادات</button></div></div>
+      <h3 class="sec-t">أقسامك الظاهرة</h3><div class="gd-grid">${on.map(card).join('')}</div>
+      ${off.length ? `<h3 class="sec-t">أقسام مخفية <small>— موجودة إن احتجتها</small></h3><div class="gd-grid off">${off.map(card).join('')}</div>` : ''}
+      <div class="card"><div class="row-end"><button class="btn ghost sm" id="hpTips">${ic('refresh')} إعادة إظهار تلميحات «أول مرة»</button><button class="btn ghost sm" id="hpMods">${ic('grid')} تغيير الأقسام</button></div></div>`,
+    mount() {
+      $('#main .view').onclick = e => { const b = e.target.closest('[data-g]'); if (b) showGuide(b.dataset.g); };
+      $('#hpTips').onclick = () => { try { localStorage.removeItem(SEEN_KEY); } catch (_) {} toast('ستظهر التلميحات من جديد في كل صفحة'); };
+      $('#hpMods').onclick = () => showOnboarding(false);
+    },
+  };
+}
+VIEWS.help = helpView;
+
+/* ---------- بطاقة الأقسام داخل الإعدادات ---------- */
+function modsCard() {
+  const off = MODS.filter(m => !modOn(m.k) && can(m.p));
+  return `<div class="card" id="modsCard"><div class="card-h"><h3>${ic('grid')} أقسام التطبيق</h3><a href="#/help">${ic('book')} دليل الاستخدام</a></div>
+    <p class="muted small">اضغط على أي أيقونة لإظهارها أو إخفائها من القائمة والرئيسية — والعلامة ؟ تشرح القسم. إخفاء القسم لا يحذف بياناته.</p>
+    <div class="mod-grid sm">${MODS.map(m => modTile(m, modOn(m.k))).join('')}</div>
+    ${off.length ? `<div class="mods-off"><b>فتح قسم مخفي دون إظهاره:</b><div class="chk-row">${off.map(m => `<a class="chk" href="#/${m.r[0]}">${ic(m.i)} ${m.t}</a>`).join('')}</div></div>` : ''}
+    <p class="muted small ver">${ic('refresh')} ${APP_NAME} — الإصدار ${APP_VER} · يتحدث تلقائياً عند نشر نسخة جديدة على نفس الرابط</p></div>`;
+}
+VIEWS.settings = (...a) => {
+  const v = settingsView(...a);
+  v.html = v.html.replace('</h2></div>', '</h2></div>' + modsCard());
+  const m0 = v.mount;
+  v.mount = () => {
+    const c = $('#modsCard');
+    if (c) c.onclick = async e => {
+      const q = e.target.closest('[data-q]'); if (q) { e.preventDefault(); return showGuide(q.dataset.q); }
+      const t = e.target.closest('[data-m]'); if (!t) return;
+      const k = t.dataset.m, cur = mods(), next = cur.includes(k) ? cur.filter(x => x !== k) : [...cur, k];
+      if (!next.length) return toast('يجب أن يبقى قسم واحد ظاهراً على الأقل', 'err');
+      try { await saveMods(MODS.map(x => x.k).filter(x => next.includes(x))); } catch (x) { return toast(x.message, 'err'); }
+      toast(next.includes(k) ? 'أصبح «' + MODM[k].t + '» ظاهراً' : 'تم إخفاء «' + MODM[k].t + '» — تجده هنا متى احتجته'); refresh();
+    };
+    return m0 && m0();
+  };
+  return v;
+};
+
+/* ---------- بعد عرض كل صفحة: تلميح «أول مرة؟» وزر الشرح ---------- */
+function afterRoute(r, args) {
+  let key = r === 'report' && args[0] === 'cash' ? 'report/cash' : r;
+  if (r === 'hr') key = ($('.tabs a.on')?.getAttribute('href') || '#/hr/att').replace('#/', '');
+  CUR_KEY = key;
+  CUR_GK = ROUTE_MOD[key] || (GUIDES[r] ? r : '');
+  if (!CUR_GK || isSeen(CUR_GK) || r === 'login') return;
+  const g = GUIDES[CUR_GK], v = $('#main .view'); if (!g || !v) return;
+  v.insertAdjacentHTML('afterbegin', `<div class="gtip" data-k="${CUR_GK}">${ic('bulb')}<span>أول مرة في «${g.t}»؟ شاهد الشرح خطوة بخطوة.</span><button class="btn pri sm" data-gt>عرض الشرح</button><button class="icon-btn" data-gx aria-label="إخفاء">${ic('x')}</button></div>`);
+  const tip = $('.gtip', v), k = CUR_GK;
+  $('[data-gt]', tip).onclick = e => { e.stopPropagation(); showGuide(k); };
+  $('[data-gx]', tip).onclick = e => { e.stopPropagation(); markSeen(k); };
+}
+
+/* ---------- التحديث التلقائي على نفس الرابط ---------- */
+function setupUpdates() {
+  if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
+  const sw = navigator.serviceWorker;
+  const hadCtl = !!sw.controller;
+  let done = false;
+  const UPK = APP_KEY + '_upd';
+  const newer = async () => { try { const r = await fetch('./version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) return false; const j = await r.json(); if (!j || !j.v || j.v === APP_VER) return false; if (sessionStorage.getItem(UPK) === j.v) return false; newer.v = j.v; return true; } catch (_) { return false; } };
+  const busy = () => $('#modal').classList.contains('open') || !!$('#onb') || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName || '') || /^#\/(ordnew|ordedit)/.test(location.hash);
+  const apply = () => { if (done) return; done = true; try { sessionStorage.setItem(UPK, newer.v || ''); } catch (_) {} toast('جاري تحديث التطبيق إلى أحدث نسخة…'); setTimeout(() => location.reload(), 900); };
+  const offer = () => {
+    if (busy()) {
+      if ($('#updBar')) return;
+      document.body.insertAdjacentHTML('beforeend', `<div id="updBar" class="upd-bar">${ic('refresh')}<span>تحديث جديد للتطبيق جاهز</span><button class="btn sm" id="updGo">تحديث الآن</button></div>`);
+      $('#updGo').onclick = apply;
+    } else apply();
+  };
+  sw.addEventListener('controllerchange', async () => { if (hadCtl && await newer()) offer(); });
+  sw.register('./sw.js', { updateViaCache: 'none' }).then(reg => {
+    const chk = async () => { if (!navigator.onLine) return; try { await reg.update(); } catch (_) {} if (await newer() && !reg.installing && !reg.waiting) offer(); };
+    setInterval(chk, 30 * 60 * 1000);
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') chk(); });
+    window.addEventListener('online', chk);
+    setTimeout(chk, 4000);
+  }).catch(() => {});
+}
+
 const ROUTE_PERM = { users: 'users', analytics: 'reports', finance: 'expenses', incomes: 'expenses', reports: 'reports', report: 'reports', settings: 'settings', log: 'log', users: 'users', purchases: 'purchases', suppliers: 'suppliers', expenses: 'expenses', vouchers: 'vouchers' };
 function routePerm(r, a) {
   if (r === 'report' && a[0] === 'cash') return 'cash';
@@ -2618,33 +3001,36 @@ function route(keep) {
   document.body.classList.toggle('shopmode', !!v.shop);
   document.body.classList.toggle('posmode', !!v.pos); if (!v.pos) document.body.classList.remove('pc-open');
   $('#title').textContent = v.title || '';
-  document.title = (v.title ? v.title + ' — ' : '') + 'طلبات ورواتب';
+  document.title = (v.title ? v.title + ' — ' : '') + APP_NAME;
   const main = $('#main');
   main.innerHTML = `<div class="view">${v.html}</div>${CREDIT}`;
   const cur = r === 'report' && args[0] === 'cash' ? 'report/cash' : r === 'hr' ? 'hr/' + (args[0] || 'att') : (r === 'order' || r === 'ordedit') ? 'orders' : r;
   $$('#side a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === cur || (cur === 'item' && a.dataset.r === 'items') || (cur === 'party' && a.dataset.r === args[0]) || ((cur === 'doc' || cur === 'docnew' || cur === 'docedit') && a.dataset.r === 'sales')));
   $$('#bottom a[data-r]').forEach(a => a.classList.toggle('on', a.dataset.r === cur || (a.dataset.r === 'hr' && cur.startsWith('hr/')) || (cur === 'item' && a.dataset.r === 'items')));
+  try { afterRoute(r, args); } catch (e) { console.error(e); }
   if (v.mount) { try { const p = v.mount(); if (p && p.catch) p.catch(e => { console.error(e); toast('خطأ: ' + e.message, 'err'); }); } catch (e) { console.error(e); toast('خطأ: ' + e.message, 'err'); } }
   try { updBadge(); } catch (_) {}
   window.scrollTo(0, y);
 }
+const QA_MOD = { ordnew: 'orders', _customers: 'customers', _item: 'items', _employees: 'employees', _leave: 'leave', _adv: 'adv', _expenses: 'cash', _incomes: 'cash', _tasks: 'tasks' };
 function buildShell() {
   const roleTxt = ROLE === 'owner' ? 'مالك' : 'موظف';
-  $('#side').innerHTML = `<div class="brand"><div class="logo">OP<i>طلبات</i></div><div><b id="brandName"></b><small>مدير الطلبات والرواتب</small></div></div>
+  $('#side').innerHTML = `<div class="brand"><img class="logo-img" src="icon-192.png" alt=""><div><b id="brandName"></b><small>${APP_NAME}</small></div></div>
     ${CLOUD && MODE === 'admin' ? `<div class="userbox"><div><b>${esc(USER_NAME || USER_EMAIL)}</b><small dir="ltr">${esc(USER_EMAIL)}</small></div><span class="chip ${ROLE === 'owner' ? 'green' : 'blue'}">${roleTxt}</span></div>` : ''}
-    <nav>${NAV.map(([g, l]) => { const ls = l.filter(x => can(x[3])); return ls.length ? `${g ? `<div class="grp">${g}</div>` : ''}${ls.map(([r, i, t]) => `<a href="#/${r}" data-r="${r}">${ic(i)}<span>${t}</span></a>`).join('')}` : ''; }).join('')}
+    <nav>${NAV.map(([g, l]) => { const ls = l.filter(x => can(x[3]) && routeOn(x[0])); return ls.length ? `${g ? `<div class="grp">${g}</div>` : ''}${ls.map(([r, i, t]) => `<a href="#/${r}" data-r="${r}">${ic(i)}<span>${t}</span></a>`).join('')}` : ''; }).join('')}
     <a href="#" id="navInstall" class="install-link">${ic('install')}<span>تثبيت التطبيق</span></a>
     ${CLOUD && MODE === 'admin' ? `<a href="#" id="navOut" class="logout-link">${ic('lock')}<span>تسجيل الخروج</span></a>` : ''}</nav>${CREDIT}`;
-  $('#bottom').innerHTML = BOTTOM.map(([r, i, t]) => r === '__more' ? `<button id="moreBtn">${ic(i)}<span>${t}</span></button>` : `<a href="#/${r}" data-r="${r}">${ic(i)}<span>${t}</span></a>`).join('');
+  const BOT = bottomItems(); $('#bottom').className = 'n' + BOT.length; $('#bottom').innerHTML = BOT.map(([r, i, t, h]) => r === '__more' ? `<button id="moreBtn">${ic(i)}<span>${t}</span></button>` : `<a href="#/${h || r}" data-r="${r}">${ic(i)}<span>${t}</span></a>`).join('');
   $('#menuBtn').onclick = openDrawer; const mb0 = $('#moreBtn'); if (mb0) mb0.onclick = openDrawer; $('#backdrop').onclick = closeDrawer;
-  $('#searchBtn').onclick = () => go('orders/all');
+  $('#searchBtn').onclick = () => go('orders/all'); $('#searchBtn').hidden = !modOn('orders');
+  $('#helpBtn').onclick = () => CUR_GK ? showGuide(CUR_GK) : go('help');
   $('#navInstall').onclick = e => { e.preventDefault(); closeDrawer(); installApp(); };
   const lo = $('#navOut'); if (lo) lo.onclick = e => { e.preventDefault(); closeDrawer(); logout(); };
   const sb = $('#syncBtn');
   if (CLOUD && MODE === 'admin') { sb.hidden = false; sb.innerHTML = `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a5 5 0 01-.5-9.97A6 6 0 0118 9a4.5 4.5 0 01-.5 9z"/></svg><i></i>`; sb.onclick = async () => { if (!navigator.onLine) return toast('لا يوجد اتصال بالإنترنت — سيتم الرفع تلقائياً عند الاتصال', 'err'); await flush(); try { const n = await pull(); if (n > 0) softRefresh(); } catch (e) { return toast('خطأ: ' + AR_ERR(e), 'err'); } toast(SYNC.state === 'ok' ? 'كل البيانات متزامنة ✓' : SYNC.msg || 'جاري المزامنة'); }; setSync(SYNC.state, SYNC.msg); }
   $('#addBtn').onclick = () => {
-    const opts = [['ordnew', 'bike', 'طلب جديد'], ['_customers', 'users', 'عميل'], ['_item', 'box', 'منتج'], ['_employees', 'id', 'موظف / مندوب'], ['_leave', 'leave', 'إجازة'], ['_adv', 'cash', 'سلفة موظف', 'expenses'], ['_expenses', 'wallet', 'مصروف', 'expenses'], ['_incomes', 'download', 'إيراد آخر', 'expenses'], ['_tasks', 'task', 'مهمة']].filter(x => can(x[3]));
-    const sh = modal('إضافة سريعة', `<div class="quick in-modal">${opts.map(([k, i, t]) => `<button class="q" data-q="${k}">${ic(i)}<span>${t}</span></button>`).join('')}</div>`);
+    const opts = [['ordnew', 'bike', 'طلب جديد'], ['_customers', 'users', 'عميل'], ['_item', 'box', 'منتج'], ['_employees', 'id', 'موظف / مندوب'], ['_leave', 'leave', 'إجازة'], ['_adv', 'cash', 'سلفة موظف', 'expenses'], ['_expenses', 'wallet', 'مصروف', 'expenses'], ['_incomes', 'download', 'إيراد آخر', 'expenses'], ['_tasks', 'task', 'مهمة']].filter(x => can(x[3]) && modOn(QA_MOD[x[0]]));
+    const sh = modal('إضافة سريعة', opts.length ? `<div class="quick in-modal">${opts.map(([k, i, t]) => `<button class="q" data-q="${k}">${ic(i)}<span>${t}</span></button>`).join('')}</div>` : `<p class="muted">لا توجد إضافات للأقسام الظاهرة حالياً. يمكنك إظهار أقسام أخرى من <a href="#/settings">الإعدادات</a>.</p>`);
     sh.onclick = e => {
       const b = e.target.closest('[data-q]'); if (!b) return; const k = b.dataset.q; closeModal();
       if (k === 'ordnew') return go(k);
@@ -3068,13 +3454,14 @@ const activeEmps = () => [...D.employees.values()].filter(e => (e.status || 'act
 const advOpen = (empId, upTo) => [...D.expenses.values()].filter(x => x.adv && x.employeeId === empId && !x.advDed && (!upTo || x.date <= upTo)).sort((a, b) => (a.date || '').localeCompare(b.date || ''));
 function attCount(empId, m) { const c = { p: 0, l: 0, a: 0, v: 0 }; for (const r of D.attendance.values()) if (r.empId === empId && String(r.date).startsWith(m) && c[r.st] !== undefined) c[r.st]++; return c; }
 function hrView(tab) {
-  const tabs = [['att', 'الحضور والانصراف', 'clock'], ['leave', 'الإجازات', 'leave'], ['adv', 'السلف', 'cash'], ...(can('payroll') ? [['pay', 'الرواتب', 'wallet']] : [])];
-  if (!tabs.some(t => t[0] === tab)) tab = 'att';
+  const allT = [['att', 'الحضور والانصراف', 'clock'], ['leave', 'الإجازات', 'leave'], ['adv', 'السلف', 'cash'], ...(can('payroll') ? [['pay', 'الرواتب', 'wallet']] : [])];
+  let tabs = allT.filter(t => modOn(t[0]) || t[0] === tab); if (!tabs.length) tabs = allT;
+  if (!tabs.some(t => t[0] === tab)) tab = tabs[0][0];
   if (!HR.date) HR.date = today();
   if (!HR.m) HR.m = curMonth();
   const V = tab === 'att' ? attTab() : tab === 'leave' ? leaveTab() : tab === 'adv' ? advTab() : payTab();
   return {
-    title: 'الموظفون والرواتب',
+    title: 'شؤون الموظفين',
     html: `<div class="page-head"><h2>${ic('id')} شؤون الموظفين</h2><div class="head-actions"><a class="btn ghost sm" href="#/employees">${ic('users')} قائمة الموظفين</a></div></div>
       <div class="tabs">${tabs.map(([k, l, i]) => `<a href="#/hr/${k}" class="${k === tab ? 'on' : ''}">${ic(i)} ${l}</a>`).join('')}</div>
       ${D.employees.size ? V.html : `<div class="card">${empty('لا يوجد موظفون بعد', 'أضف الموظفين ورواتبهم أولاً')}<div class="row-end"><button class="btn pri" id="hrAddE">${ic('plus')} إضافة موظف</button></div></div>`}`,
@@ -3555,32 +3942,33 @@ function opDash() {
   const hasData = D.orders.size + D.employees.size + D.items.size > 0;
   return {
     title: 'الرئيسية',
-    html: `<div class="hero"><div><small>${new Date().toLocaleDateString('ar', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</small><h2>${esc(SET.company)}</h2><p>الطلبات والتوصيل · الموظفون والرواتب</p></div>${can('cash') ? `<div class="hero-cash"><small>رصيد الصندوق</small><b>${money(cashBalance())}</b></div>` : ''}</div>
+    html: `<div class="hero"><div><small>${new Date().toLocaleDateString('ar', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</small><h2>${esc(SET.company)}</h2><p>${mods().map(k => MODM[k].t).slice(0, 3).join(' · ')}${mods().length > 3 ? ' …' : ''}</p></div>${can('cash') && modOn('cash') ? `<div class="hero-cash"><small>رصيد الصندوق</small><b>${money(cashBalance())}</b></div>` : ''}</div>
       ${!SET.lastBackup || (Date.now() - SET.lastBackup) > 7 * 864e5 ? (hasData && can('backup') ? `<a class="alert" href="#/settings">${ic('alert')} بياناتك محفوظة على هذا الجهاز فقط — خذ نسخة احتياطية الآن</a>` : '') : ''}
-      ${!hasData ? `<div class="welcome card"><h3>مرحباً بك 👋</h3><p>ابدأ بإدخال اسم منشأتك ومناطق التوصيل من الإعدادات، ثم أضف المنتجات (قائمة الأسعار) والموظفين والمناديب.</p><div class="qa-row"><a class="btn pri" href="#/settings">${ic('gear')} الإعدادات</a><a class="btn ghost" href="#/items">${ic('box')} المنتجات</a><a class="btn ghost" href="#/employees">${ic('id')} الموظفون</a></div></div>` : ''}
-      ${(() => { const al = dueAlerts(); return al.length ? `<div class="card al-home"><div class="card-h"><h3>${ic('bell')} تنبيهات تحتاج انتباهك (${al.length})</h3><a href="#/alerts">الكل</a></div><div class="al-list">${al.slice(0, 4).map(alertRow).join('')}</div></div>` : ''; })()}
-      <div class="quick">
-        <a href="#/ordnew" class="q pos-q">${ic('plus')}<span>طلب جديد</span></a>
-        <a href="#/orders" class="q">${ic('bike')}<span>الطلبات</span></a>
-        <a href="#/alerts" class="q">${ic('bell')}<span>التنبيهات</span></a>
-        ${can('payroll') ? `<a href="#/hr/pay" class="q">${ic('wallet')}<span>الرواتب</span></a>` : `<a href="#/hr/leave" class="q">${ic('leave')}<span>الإجازات</span></a>`}
-        ${can('expenses') ? `<a href="#/finance" class="q">${ic('coin')}<span>الصندوق</span></a>` : `<a href="#/customers" class="q">${ic('users')}<span>العملاء</span></a>`}
-        ${can('reports') ? `<a href="#/analytics" class="q">${ic('pie')}<span>التقارير</span></a>` : `<a href="#/tasks" class="q">${ic('task')}<span>المهام</span></a>`}
-      </div>
+      ${!hasData ? `<div class="welcome card"><h3>مرحباً بك في ${APP_NAME} 👋</h3><p>ابدأ بإدخال اسم منشأتك من الإعدادات، ثم أضف بياناتك. لا تعرف من أين تبدأ؟ اضغط «ابدأ من هنا» أو زر ؟ أعلى أي صفحة.</p><div class="qa-row"><button class="btn pri" id="wStart">${ic('bulb')} ابدأ من هنا</button><a class="btn ghost" href="#/settings">${ic('gear')} الإعدادات</a>${modOn('items') ? `<a class="btn ghost" href="#/items">${ic('box')} المنتجات</a>` : ''}${['employees', 'att', 'leave', 'adv', 'pay'].some(modOn) ? `<a class="btn ghost" href="#/employees">${ic('id')} الموظفون</a>` : ''}</div></div>` : ''}
+      ${(() => { const al = modOn('alerts') ? dueAlerts() : []; return al.length ? `<div class="card al-home"><div class="card-h"><h3>${ic('bell')} تنبيهات تحتاج انتباهك (${al.length})</h3><a href="#/alerts">الكل</a></div><div class="al-list">${al.slice(0, 4).map(alertRow).join('')}</div></div>` : ''; })()}
+      <div class="quick">${dashQuick().map(([h, i, t, c]) => `<a href="#/${h}" class="q ${c || ''}">${ic(i)}<span>${t}</span></a>`).join('')}</div>
       <div class="kpis">
-        <div class="kpi"><small>طلبات اليوم</small><b>${tod.length}</b><i>${money(tod.reduce((a, o) => a + num(o.total), 0))}</i></div>
+        ${modOn('orders') ? `<div class="kpi"><small>طلبات اليوم</small><b>${tod.length}</b><i>${money(tod.reduce((a, o) => a + num(o.total), 0))}</i></div>
         <div class="kpi hl"><small>قيد التنفيذ الآن</small><b>${act.length}</b><i>${OST.filter(x => byS[x[0]]).map(x => x[1] + ' ' + byS[x[0]]).join(' · ') || 'لا يوجد'}</i></div>
-        <div class="kpi"><small>غير محصّل</small><b class="${unpaid.length ? 't-red' : ''}">${money(unpaid.reduce((a, o) => a + ordRem(o), 0))}</b><i>${unpaid.length} طلب</i></div>
-        ${can('reports') ? `<div class="kpi"><small>صافي ربح الشهر</small><b class="${P.profit < 0 ? 't-red' : 't-green'}">${money(P.profit)}</b><i>بعد المصروفات والرواتب</i></div>` : ''}
-        <div class="kpi"><small>الحضور اليوم</small><b>${presentN} / ${emps.length}</b><i>${lvToday.length ? lvToday.length + ' في إجازة' : 'لا إجازات اليوم'}</i></div>
-        ${can('payroll') ? `<div class="kpi"><small>رواتب ${monthName(m)}</small><b>${money(payNet)}</b><i class="${payDue ? 't-red' : ''}">${payDue ? payDue + ' لم يُصرف' : 'تم صرف الجميع'}</i></div>` : ''}
+        <div class="kpi"><small>غير محصّل</small><b class="${unpaid.length ? 't-red' : ''}">${money(unpaid.reduce((a, o) => a + ordRem(o), 0))}</b><i>${unpaid.length} طلب</i></div>` : ''}
+        ${can('reports') && (modOn('reports') || modOn('cash')) ? `<div class="kpi"><small>صافي ربح الشهر</small><b class="${P.profit < 0 ? 't-red' : 't-green'}">${money(P.profit)}</b><i>بعد المصروفات والرواتب</i></div>` : ''}
+        ${modOn('att') || modOn('leave') ? `<div class="kpi"><small>الحضور اليوم</small><b>${presentN} / ${emps.length}</b><i>${lvToday.length ? lvToday.length + ' في إجازة' : 'لا إجازات اليوم'}</i></div>` : ''}
+        ${can('payroll') && modOn('pay') ? `<div class="kpi"><small>رواتب ${monthName(m)}</small><b>${money(payNet)}</b><i class="${payDue ? 't-red' : ''}">${payDue ? payDue + ' لم يُصرف' : 'تم صرف الجميع'}</i></div>` : ''}
       </div>
       <div class="grid2">
-        <div class="card"><div class="card-h"><h3>الطلبات النشطة</h3><a href="#/orders/active">الكل</a></div>${act.length ? `<div class="ord-list mini">${act.slice(0, 6).map(ordCard).join('')}</div>` : '<p class="muted">لا توجد طلبات قيد التنفيذ 👍</p>'}</div>
-        ${pendL.length && can('payroll') ? `<div class="card"><div class="card-h"><h3>إجازات بانتظار موافقتك</h3><a href="#/hr/leave">الإجازات</a></div><div class="mini-list">${pendL.slice(0, 6).map(l => `<a href="#/hr/leave"><span><b>${esc(D.employees.get(l.empId)?.name || '')}</b> <small>${LTM[l.type]} · ${fdate(l.from)} ← ${fdate(l.to)}</small></span><span class="chip amber">${leaveDays(l, l.from, l.to)} يوم</span></a>`).join('')}</div></div>` : ''}
+        ${modOn('orders') ? `<div class="card"><div class="card-h"><h3>الطلبات النشطة</h3><a href="#/orders/active">الكل</a></div>${act.length ? `<div class="ord-list mini">${act.slice(0, 6).map(ordCard).join('')}</div>` : '<p class="muted">لا توجد طلبات قيد التنفيذ 👍</p>'}</div>` : ''}
+        ${pendL.length && can('payroll') && modOn('leave') ? `<div class="card"><div class="card-h"><h3>إجازات بانتظار موافقتك</h3><a href="#/hr/leave">الإجازات</a></div><div class="mini-list">${pendL.slice(0, 6).map(l => `<a href="#/hr/leave"><span><b>${esc(D.employees.get(l.empId)?.name || '')}</b> <small>${LTM[l.type]} · ${fdate(l.from)} ← ${fdate(l.to)}</small></span><span class="chip amber">${leaveDays(l, l.from, l.to)} يوم</span></a>`).join('')}</div></div>` : ''}
       </div>`,
-    mount() { const l = $('.ord-list.mini'); if (l) l.onclick = e => ordCardClick(e); },
+    mount() { const l = $('.ord-list.mini'); if (l) l.onclick = e => ordCardClick(e); const w = $('#wStart'); if (w) w.onclick = () => showGuide('start'); },
   };
+}
+function dashQuick() {
+  const Q = [['ordnew', 'plus', 'طلب جديد', 'pos-q', 'orders'], ['orders', 'bike', 'الطلبات', '', 'orders'], ['hr/att', 'clock', 'الحضور', '', 'att'], ['hr/pay', 'wallet', 'الرواتب', '', 'pay', 'payroll'],
+    ['finance', 'coin', 'الصندوق', '', 'cash', 'expenses'], ['alerts', 'bell', 'التنبيهات', '', 'alerts'], ['analytics', 'pie', 'التقارير', '', 'reports', 'reports'], ['tasks', 'task', 'المهام', '', 'tasks'],
+    ['hr/leave', 'leave', 'الإجازات', '', 'leave'], ['hr/adv', 'cash', 'السلف', '', 'adv'], ['customers', 'users', 'العملاء', '', 'customers'], ['items', 'box', 'المنتجات', '', 'items'], ['employees', 'id', 'الموظفون', '', 'employees']];
+  const q = Q.filter(x => modOn(x[4]) && can(x[5])).slice(0, 5).map(x => x.slice(0, 4));
+  q.push(['help', 'book', 'دليل الاستخدام', '']);
+  return q;
 }
 
 /* ---------- التقارير والرسوم البيانية ---------- */
@@ -3846,7 +4234,7 @@ async function notifyDue(force) {
 function bootRescue(msg) {
   const sp = $('#splash'); if (!sp || BOOTED) return;
   sp.classList.add('rescue');
-  sp.innerHTML = `<div class="logo">OP<i>طلبات</i></div><b>تعذر إكمال التشغيل</b><p>${esc(msg || 'التشغيل استغرق وقتاً أطول من المعتاد')}</p><small>توقف عند: ${esc(STAGE || 'البداية')}</small>
+  sp.innerHTML = `<img class="logo-img" src="icon-192.png" alt=""><b>تعذر إكمال التشغيل</b><p>${esc(msg || 'التشغيل استغرق وقتاً أطول من المعتاد')}</p><small>توقف عند: ${esc(STAGE || 'البداية')}</small>
     <div class="rescue-btns"><button id="rsRetry">إعادة المحاولة</button><button id="rsClear">مسح الذاكرة المؤقتة وإعادة التشغيل</button><button id="rsShop">فتح المتجر</button></div><small dir="ltr">Design Wail Elzain</small>`;
   $('#rsRetry').onclick = () => location.reload();
   $('#rsShop').onclick = () => { location.hash = '#/shop'; location.reload(); };
@@ -3881,6 +4269,7 @@ async function boot() {
   if (!location.hash || location.hash === '#' || location.hash === '#/' || /access_token|type=recovery/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search + (MODE === 'admin' ? '#/dash' : '#/shop'));
   stage('');
   route(); BOOTED = true;
+  if (MODE === 'admin' && !Array.isArray(SET.mods)) setTimeout(() => showOnboarding(true), 650);
   try { screen.orientation?.lock?.('portrait')?.catch?.(() => {}); } catch (_) {}
   setTimeout(() => { notifyDue().catch(() => {}); }, 2500);
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { try { updBadge(); } catch (_) {} notifyDue().catch(() => {}); } });
@@ -3888,7 +4277,7 @@ async function boot() {
   if (CFG_FIXED && MODE === 'admin' && ROLE === 'owner') setTimeout(() => toast('تنبيه: ملف config.js فيه خطأ كتابة (علامة \' أو فاصلة ناقصة). التطبيق يعمل، لكن يُفضّل تصحيحه.', 'err'), 1500);
   if (NEED_SETUP) { NEED_SETUP = false; try { await offerLocalUpload(); await ensureBase(); refresh(); } catch (e) { console.error(e); toast('خطأ: ' + e.message, 'err'); } }
   try { if (navigator.storage?.persist) navigator.storage.persist(); } catch (_) {}
-  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  setupUpdates();
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
   if (CLOUD) {
     window.addEventListener('online', async () => {
