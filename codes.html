@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>منشأتي — مولّد رموز الاشتراك</title>
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% 10%,#17305a,#0a1428 70%);font-family:system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;color:#14213d;display:flex;align-items:center;justify-content:center;padding:18px}
+.bx{width:100%;max-width:440px;background:#fff;border-radius:22px;padding:22px 20px;box-shadow:0 20px 60px #0008}
+h1{font-size:21px;margin:0 0 6px}p{font-size:14px;color:#3b4a66;line-height:1.7;margin:0 0 10px}
+label{display:block;font-size:13px;font-weight:700;margin:12px 0 4px}
+input,textarea{width:100%;border:1.5px solid #d5dcea;border-radius:12px;padding:12px;font-size:16px;font-family:inherit;background:#f7f9fc}
+textarea{min-height:150px;font-size:14px;line-height:1.7}
+button,a.b{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;padding:13px;font-size:15px;font-weight:800;font-family:inherit;cursor:pointer;text-align:center;text-decoration:none}
+.g{background:linear-gradient(135deg,#f3c552,#c9971c);color:#1a1300}.s{background:#eef2f8;color:#14213d}
+.code{direction:ltr;text-align:center;font:900 28px ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#14213d;background:#fff7e0;border:2px dashed #c9971c;border-radius:14px;padding:14px;margin-top:12px}
+.err{color:#c62828;font-size:13px;min-height:18px;margin-top:6px}
+.sig{direction:ltr;text-align:center;font:italic 900 15px Georgia,serif;color:#c9971c;margin-top:14px;letter-spacing:.06em}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="bx">
+  <div id="lock">
+    <h1>🔐 مولّد رموز الاشتراك</h1>
+    <p>هذه الصفحة خاصة بالمصمم فقط.</p>
+    <label>الرمز السري للمصمم</label>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off">
+    <div class="err" id="perr"></div>
+    <button class="g" id="enter">دخول</button>
+  </div>
+  <div id="gen" class="hide">
+    <h1>🔑 رمز اشتراك جديد</h1>
+    <p>اكتب إيميل العميل (نفس الإيميل اللي سجّل فيه داخل التطبيق) واضغط توليد.</p>
+    <label>اسم العميل</label><input id="nm" placeholder="مثال: سالم">
+    <label>إيميل العميل</label><input id="em" type="email" dir="ltr" placeholder="name@example.com">
+    <button class="g" id="mk">توليد الرمز</button>
+    <div id="out" class="hide">
+      <div class="code" id="code"></div>
+      <button class="s" id="cp">📋 نسخ الرمز</button>
+      <label>رسالة جاهزة للعميل</label>
+      <textarea id="msg"></textarea>
+      <button class="s" id="cpm">📋 نسخ الرسالة</button>
+      <a class="b s" id="wa" target="_blank" rel="noopener">💬 إرسال عبر واتساب</a>
+      <a class="b s" id="ml">✉️ إرسال عبر الإيميل</a>
+    </div>
+  </div>
+  <div class="sig">Design Wail Elzain</div>
+</div>
+<script>window.MNST_NO_GATE = true;</script>
+<script src="license.js"></script>
+<script>
+(function () {
+  var PIN_HASH = '0a76cd0bccedcd8c299eb973ac526a1df33c9f7e05e4317d132dfb4edafdeca0';
+  var $ = function (i) { return document.getElementById(i); };
+  function open() { $('lock').classList.add('hide'); $('gen').classList.remove('hide'); }
+  try { if (sessionStorage.getItem('mnst_admin') === PIN_HASH) open(); } catch (_) {}
+  $('enter').onclick = function () {
+    var h = window.MNST_sha($('pin').value.trim());
+    if (h === PIN_HASH) { try { sessionStorage.setItem('mnst_admin', h); } catch (_) {} open(); }
+    else $('perr').textContent = 'الرمز السري غير صحيح';
+  };
+  $('pin').onkeydown = function (e) { if (e.key === 'Enter') $('enter').click(); };
+  function copy(t) { if (navigator.clipboard) navigator.clipboard.writeText(t).then(function () { alert('تم النسخ ✅'); }, function () { prompt('انسخ:', t); }); else prompt('انسخ:', t); }
+  $('mk').onclick = function () {
+    var e = $('em').value.trim().toLowerCase(), n = $('nm').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(e)) { alert('اكتب إيميل صحيح'); return; }
+    var c = window.MNST_makeCode(e);
+    $('code').textContent = c;
+    var m = 'هلا ' + (n || 'والله') + ' 👋\n' +
+      'حيّاك الله في منشأتي، وشكراً على اشتراكك 🤍\n\n' +
+      'هذا رمز الاشتراك الخاص فيك:\n' + c + '\n\n' +
+      'طريقة التفعيل:\n1️⃣ افتح التطبيق\n2️⃣ اكتب إيميلك المسجّل: ' + e + '\n3️⃣ دخّل الرمز واضغط "فعّل الاشتراك"\n\n' +
+      'الرمز خاص فيك وما يشتغل إلا ويا إيميلك.\nأي استفسار أنا حاضر 🌹\nDesign Wail Elzain';
+    $('msg').value = m;
+    $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(m);
+    $('ml').href = 'mailto:' + e + '?subject=' + encodeURIComponent('رمز اشتراك منشأتي') + '&body=' + encodeURIComponent(m);
+    $('out').classList.remove('hide');
+  };
+  $('cp').onclick = function () { copy($('code').textContent); };
+  $('cpm').onclick = function () { copy($('msg').value); };
+})();
+</script>
+</body>
+</html>

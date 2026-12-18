@@ -1,9 +1,9 @@
 // منشأتي — service worker — Design Wail Elzain
 // عند نشر نسخة جديدة: غيّر رقم الإصدار هنا وفي version.json وفي APP_VER داخل index.html
-const VER = '3.2';
+const VER = '3.3';
 const CACHE = 'ordpay-v3-' + VER;
 const LIBC = 'ordpay-lib';
-const ASSETS = ['./', './index.html', './manifest.json', './version.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
+const ASSETS = ['./', './index.html', './license.js', './manifest.json', './version.json', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 const LIB = /^https:\/\/(cdn\.jsdelivr\.net|unpkg\.com)\/(npm\/)?(@zxing\/library)/;
 self.addEventListener('message', e => { if (e.data === 'skipWaiting') self.skipWaiting(); });
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(ASSETS.map(a => c.add(a).catch(() => null)))).then(() => self.skipWaiting())); });
